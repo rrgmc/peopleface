@@ -1,0 +1,32 @@
+# PeopleFace
+
+Android app (Kotlin, Jetpack Compose) to remember people's names. `README.md` is for people who use
+the project; keep build details here.
+
+The `personal-rules` plugin supplies the general rules (worktrees, commits, merging by stage,
+releases, changelog). This file holds only what is specific to this repository.
+
+## Commands
+
+- `./gradlew assembleDebug`: build the debug APK.
+- `./gradlew testDebugUnitTest lintDebug assembleDebug`: what CI runs. Run it before calling a
+  change done.
+- `./gradlew assembleRelease -PappVersion=X.Y.Z`: a release APK with that version; signed only when
+  the `peopleface.signing.*` Gradle properties are set (see `README.md`, "Signing").
+
+## Layout
+
+- `app/src/main/java/com/rrgmc/peopleface/`: `data/` (Room database, repository, backup),
+  `image/` (face detection, cropping), `ui/` (Compose screens).
+- `app/schemas/`: exported Room schemas, read by `MigrationTest`; commit the new one with every
+  database version.
+- `docs/screenshots/`: README screenshots of made-up demo data.
+
+## Rules
+
+- Release: push a tag `vX.Y.Z` on master; `.github/workflows/release.yml` checks it, waits for the
+  full CI, builds the signed APK and publishes the release. The version comes only from the tag.
+- Database changes: bump the Room version and add a migration plus a `MigrationTest` case; users
+  keep their data across updates.
+- Strings: keep `values/strings.xml` and `values-pt-rBR/strings.xml` in step in the same change.
+- Test data uses invented names only.
