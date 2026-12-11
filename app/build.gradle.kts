@@ -13,8 +13,12 @@ android {
         applicationId = "com.rrgmc.peopleface"
         minSdk = 26
         targetSdk = 35
-        versionCode = 27
-        versionName = "1.26"
+        // The version comes from the release tag: CI passes -PappVersion=X.Y.Z. Never edit it here.
+        // versionCode is MAJOR*10000 + MINOR*100 + PATCH, above the 27 of the last release (1.26).
+        val appVersion = providers.gradleProperty("appVersion").orNull ?: "0.0.0"
+        val (major, minor, patch) = appVersion.substringBefore('-').split('.').map { it.toInt() }
+        versionName = appVersion
+        versionCode = (major * 10_000 + minor * 100 + patch).coerceAtLeast(1)
     }
 
     // APK file name: peopleface-<version>-<build type>.apk

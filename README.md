@@ -44,11 +44,15 @@ Requirements: JDK 17 and the Android SDK (platform 35).
 ./gradlew testDebugUnitTest
 ```
 
-The GitHub Actions workflow (`Build APK`) runs when a tag starting with `v` (for example `v1.24`)
-is pushed, or when a release with a new `v` tag is created on GitHub. It attaches the release APK to
-that tag's release and creates the release if it does not exist yet.
+The version comes from the release tag: `./gradlew assembleRelease -PappVersion=1.27.0` builds
+version 1.27.0; without `-PappVersion` the version is 0.0.0.
+
+CI tests every pull request and every push to master. The `Release` workflow runs when a tag
+`vX.Y.Z` (for example `v1.27.0`) is pushed: it runs the full CI on the tag, builds the signed APK
+with that version and publishes the release, with the version's section of `CHANGELOG.md` as its
+notes. A tag `vX.Y.Z-rc.N` is published as a prerelease.
 It can also be run manually from the Actions tab. A manual run publishes the release APK as the
-`latest` release, which is replaced on every run.
+`latest` prerelease, which is replaced on every run.
 Either way the APK can be downloaded from the repository's Releases page, including from a phone.
 
 ## Structure
