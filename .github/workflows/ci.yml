@@ -1,4 +1,4 @@
-# Managed by personal-rules (v0.12.0); /personal-rules:check compares it with the template.
+# Managed by personal-rules (v0.15.0); /personal-rules:check compares it with the template.
 name: CI
 
 # Pull request runs are titled "PR #<number>: <title>"; an empty run-name keeps GitHub's default.
@@ -34,7 +34,7 @@ jobs:
   # label ci:full run every platform. `ci-mode: full` in .github/personal-rules.yml runs every
   # platform every time (/personal-rules:ci-mode full).
   changes:
-    uses: RangelReale/personal-ai-rules/.github/workflows/changes.yml@v0.12.0
+    uses: RangelReale/personal-ai-rules/.github/workflows/changes.yml@v0.15.0
     # with:
       # More paths that never need a build (docs, *.md, .claude/, issue templates and editor
       # settings are built in):
@@ -49,13 +49,13 @@ jobs:
   build:
     needs: changes
     if: needs.changes.outputs.main == 'true'
-    uses: RangelReale/personal-ai-rules/.github/workflows/android-ci.yml@v0.12.0
+    uses: RangelReale/personal-ai-rules/.github/workflows/android-ci.yml@v0.15.0
 
   # Fragments in changelog.d/; passes when the repository keeps none.
   changelog:
     needs: changes
     if: github.event_name == 'pull_request'
-    uses: RangelReale/personal-ai-rules/.github/workflows/changelog-check.yml@v0.12.0
+    uses: RangelReale/personal-ai-rules/.github/workflows/changelog-check.yml@v0.15.0
 
   # The only check branch protection requires. Skipped jobs pass, so jobs can be added without
   # touching the protection: list every other job in needs.

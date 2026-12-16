@@ -86,3 +86,7 @@ Debug builds are signed with the debug key of the machine that builds them.
 Android does not install an APK over one signed with a different key.
 To move from a build signed with another key (a debug build, or any release up to 1.24), export the database
 (Settings → Export database), uninstall the app, install the new APK and import the database.
+
+## Author
+
+Rangel Reale <realerangel@gmail.com>

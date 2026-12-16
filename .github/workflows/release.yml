@@ -26,7 +26,7 @@ jobs:
   # The tag is vX.Y.Z[-pre] and on master; its version is the app's version (no manifest holds one).
   check:
     if: github.ref_type == 'tag'
-    uses: RangelReale/personal-ai-rules/.github/workflows/release-check.yml@v0.12.0
+    uses: RangelReale/personal-ai-rules/.github/workflows/release-check.yml@v0.15.0
 
   # Every check of the CI must pass on the tag before the release is published.
   ci:
@@ -106,7 +106,7 @@ jobs:
     if: github.ref_type == 'tag'
     permissions:
       contents: write
-    uses: RangelReale/personal-ai-rules/.github/workflows/release-publish.yml@v0.12.0
+    uses: RangelReale/personal-ai-rules/.github/workflows/release-publish.yml@v0.15.0
     with:
       tag: ${{ needs.check.outputs.tag }}
       version: ${{ needs.check.outputs.version }}
