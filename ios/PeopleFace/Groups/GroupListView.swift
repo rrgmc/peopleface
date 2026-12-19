@@ -14,32 +14,75 @@ struct GroupListView: View {
                 .navigationTitle(Text(verbatim: "PeopleFace"))
                 .toolbar {
                     ToolbarItemGroup(placement: .topBarTrailing) {
+                        newGroupButton
                         Button("Settings", systemImage: "gearshape") { navigation.sheet = .settings }
                         Menu("More options", systemImage: "ellipsis") { addSharedGroupButton }
                     }
                 }
-                .navigationDestination(for: Route.self) { route in
-                    switch route {
-                    case .group(let id): GroupView(database: database, groupId: id)
-                    case .family(let id): FamilyView(database: database, familyId: id)
-                    case .person(let id): PersonView(database: database, personId: id)
-                    }
-                }
+                // With its own identity: when one group replaces another on the same level, such as a received group,
+                // the screen must not go on with the old one.
+                .navigationDestination(for: Route.self) { screen($0).id($0) }
         }
+        .sheet(item: $navigation.sheet, onDismiss: navigation.showNextReceivedGroup) { sheet($0) }
         .environment(navigation)
-        .sheet(item: $navigation.sheet, onDismiss: navigation.showNextReceivedGroup) { sheet in
-            switch sheet {
-            case .settings:
-                SettingsView(database: database, navigation: navigation)
-            case .receivedGroup(let group):
-                ReceivedGroupView(database: database, received: group, navigation: navigation)
-                    .id(group.id)
-            }
-        }
+        .saveFailureAlert(isPresented: $navigation.isShowingSaveFailure)
         // Any file: apps that do not know the type of a group file may have saved it as something else.
         .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: [.peopleFaceGroup, .data]) { result in
             if case .success(let url) = result { navigation.receive(url) }
         }
+    }
+
+    @ViewBuilder private func screen(_ route: Route) -> some View {
+        switch route {
+        case .group(let id): GroupView(database: database, groupId: id)
+        case .family(let id): FamilyView(database: database, familyId: id)
+        case .person(let id): PersonView(database: database, personId: id)
+        }
+    }
+
+    @ViewBuilder private func sheet(_ sheet: Navigation.Sheet) -> some View {
+        switch sheet {
+        case .settings:
+            SettingsView(database: database, navigation: navigation)
+        case .receivedGroup(let group):
+            ReceivedGroupView(database: database, received: group, navigation: navigation)
+                .id(group.id)
+        case .newGroup:
+            NameNotesForm(title: "New group", nameHint: "Where they are from (school, club…)") { name, notes in
+                let id = try await database.addGroup(name: name, notes: notes)
+                navigation.path = [.group(id)]
+            }
+        case .editGroup(let group):
+            NameNotesForm(
+                title: "Edit group", nameHint: "Where they are from (school, club…)",
+                oldName: group.name, oldNotes: group.notes
+            ) { name, notes in
+                try await database.updateGroup(group.id, name: name, notes: notes)
+            }
+        case .editFamily(let family):
+            NameNotesForm(
+                title: "Edit family", nameHint: "Family name (optional)",
+                oldName: family.name, oldNotes: family.notes, isNameRequired: false
+            ) { name, notes in
+                try await database.updateFamily(family.id, name: name, notes: notes)
+            }
+        case .editPerson(let person):
+            PersonForm(database: database, person: person)
+        case .addPeople(let target):
+            AddPeopleView(database: database, navigation: navigation, target: target)
+        case .tags(let groupId):
+            TagsSheet(database: database, groupId: groupId)
+        case .chooseTag(let familyId):
+            ChooseTagView(database: database, familyId: familyId)
+        case .shareGroup(let group, let peopleCount):
+            ShareGroupView(database: database, group: group, peopleCount: peopleCount)
+        case .photo(let photo):
+            PhotoView(database: database, photo: photo)
+        }
+    }
+
+    private var newGroupButton: some View {
+        Button("New group", systemImage: "plus") { navigation.sheet = .newGroup }
     }
 
     private var addSharedGroupButton: some View {
@@ -49,11 +92,13 @@ struct GroupListView: View {
     @ViewBuilder private func list(_ groups: [GroupWithCounts]) -> some View {
         if groups.isEmpty {
             MessageView(title: "No groups yet", systemImage: "person.3") {
-                Text("Groups are the places where you meet people: your kid's school, a club, work…")
+                Text("Create a group for each place you meet people: your kid's school, a club, work…")
                 Text("To bring your groups from another phone, open Settings and import its database.")
+                newGroupButton
+                    .buttonStyle(.borderedProminent)
+                    .padding(.top)
                 addSharedGroupButton
                     .buttonStyle(.bordered)
-                    .padding(.top)
             }
         } else {
             List(groups) { item in

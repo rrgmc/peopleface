@@ -20,24 +20,14 @@ extension AppDatabase {
     }
 
     private func export(to url: URL) throws {
-        let files = FileManager.default
         guard url.resolvingSymlinksInPath() != URL(filePath: queue.path).resolvingSymlinksInPath() else {
             throw CocoaError(.fileWriteFileExists)
         }
         let isScoped = url.startAccessingSecurityScopedResource()
         defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
-
-        // A folder on the same disk as the target, so the finished file only has to be moved there.
-        let folder = try files.url(
-            for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: url, create: true)
-        defer { try? files.removeItem(at: folder) }
-        let copy = folder.appending(path: AppDatabase.fileName)
-        // Unlike a copy of the file, this leaves out the remains of deleted photos.
-        try queue.vacuum(into: copy.path(percentEncoded: false))
-        if files.fileExists(atPath: url.path(percentEncoded: false)) {
-            _ = try files.replaceItemAt(url, withItemAt: copy)
-        } else {
-            try files.moveItem(at: copy, to: url)
+        try writeCompleteFile(at: url) { copy in
+            // Unlike a copy of the file, this leaves out the remains of deleted photos.
+            try queue.vacuum(into: copy.path(percentEncoded: false))
         }
     }
 

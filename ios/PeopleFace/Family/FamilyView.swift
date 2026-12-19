@@ -6,28 +6,66 @@ struct FamilyView: View {
     let database: AppDatabase
     let familyId: Int64
 
+    @State private var isConfirmingDelete = false
+    @Environment(Navigation.self) private var navigation
+
     var body: some View {
-        ObservedDetail(values: { database.family(familyId) }) { content in
+        ObservedDetail(route: .family(familyId), values: { database.family(familyId) }) { content in
+            let children = content.members.filter { $0.person.role == .child }
             List {
                 if !content.family.notes.isBlank {
                     Section { Text(content.family.notes) }
                 }
                 if content.members.isEmpty {
-                    Text("\(0) people")
+                    Text("Add the people of this family: adults and children.")
                         .foregroundStyle(.secondary)
                 }
                 Section {
-                    ForEach(content.members) { row in
-                        NavigationLink(value: Route.person(row.id)) { PersonListRow(row: row) }
+                    ForEach(content.members.filter { $0.person.role == .adult }) { personLink($0) }
+                    ReorderableRows(items: children) { order in
+                        await navigation.save { try await database.reorderPeople(order) }
+                    } row: {
+                        personLink($0)
                     }
                 }
             }
             .navigationTitle(content.displayTitle)
             .toolbar {
                 ToolbarItem(placement: .principal) { title(content) }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("Add people", systemImage: "person.badge.plus") {
+                        let adults = content.members.count - children.count
+                        navigation.sheet = .addPeople(.family(familyId, adults: adults))
+                    }
+                    menu(content)
+                }
+            }
+            .deleteConfirmation(
+                "Delete family?", isPresented: $isConfirmingDelete,
+                message: "\"\(content.displayTitle)\" and all its people and photos will be deleted."
+            ) {
+                Task {
+                    if await navigation.save({ try await database.deleteFamily(familyId) }) {
+                        navigation.close([.family(familyId)] + content.members.map { .person($0.id) })
+                    }
+                }
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func menu(_ content: FamilyContent) -> some View {
+        Menu("More options", systemImage: "ellipsis") {
+            Button("Tag", systemImage: "tag") { navigation.sheet = .chooseTag(familyId: familyId) }
+            Section {
+                Button("Edit", systemImage: "pencil") { navigation.sheet = .editFamily(content.family) }
+                Button("Delete", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
+            }
+        }
+    }
+
+    private func personLink(_ row: PersonRow) -> some View {
+        NavigationLink(value: Route.person(row.id)) { PersonListRow(row: row) }
     }
 
     private func title(_ content: FamilyContent) -> some View {

@@ -24,7 +24,7 @@ struct RootView: View {
             if url.isFileURL { navigation.receive(url) }
         }
         .task {
-            ExportFile.removeAll()
+            ShareFile.removeAll()
             await store.open()
         }
     }

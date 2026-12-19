@@ -6,10 +6,11 @@ struct PersonView: View {
     let database: AppDatabase
     let personId: Int64
 
-    @State private var openPhoto: PhotoThumb?
+    @State private var isConfirmingDelete = false
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
-        ObservedDetail(values: { database.person(personId) }) { content in
+        ObservedDetail(route: .person(personId), values: { database.person(personId) }) { content in
             ScrollView {
                 VStack(spacing: 24) {
                     PersonHeader(database: database, row: content.row)
@@ -18,9 +19,24 @@ struct PersonView: View {
                 .padding()
             }
             .navigationTitle(content.row.person.name)
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("Edit", systemImage: "pencil") { navigation.sheet = .editPerson(content.row.person) }
+                    Button("Delete", systemImage: "trash") { isConfirmingDelete = true }
+                }
+            }
+            .deleteConfirmation(
+                "Delete person?", isPresented: $isConfirmingDelete,
+                message: "\(content.row.person.name) and all their photos will be deleted."
+            ) {
+                Task {
+                    if await navigation.save({ try await database.deletePerson(personId) }) {
+                        navigation.close([.person(personId)])
+                    }
+                }
+            }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $openPhoto) { PhotoView(database: database, photo: $0) }
     }
 
     private func photos(_ content: PersonContent) -> some View {
@@ -31,7 +47,7 @@ struct PersonView: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], spacing: 8) {
                 ForEach(Array(content.photos.enumerated()), id: \.element.id) { index, photo in
                     let isThumbnail = photo.id == content.row.person.thumbnailPhotoId
-                    Button { openPhoto = photo } label: {
+                    Button { navigation.sheet = .photo(photo) } label: {
                         PhotoImage(database: database, photoId: photo.id, thumb: photo.thumb)
                             .clipShape(.rect(cornerRadius: 8))
                             .overlay { if isThumbnail { ThumbnailMark() } }
@@ -50,6 +66,7 @@ struct PersonView: View {
 private struct PersonHeader: View {
     let database: AppDatabase
     let row: PersonRow
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
         let person = row.person
@@ -74,20 +91,37 @@ private struct PersonHeader: View {
                     row.familyName, row.groupName))
                     .foregroundStyle(.secondary)
             }
-            HStack(spacing: 12) {
-                // Also the way to one-person families, which have no row of their own in the group.
-                NavigationLink(value: Route.family(person.familyId)) {
-                    Label("Family", systemImage: "person.2")
-                }
-                .buttonStyle(.bordered)
-                if let name = row.tagName, let color = row.tagColor {
-                    TagChip(name: name, color: color)
-                }
+            // One above the other when very large text leaves no room beside each other.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { familyAndTag }
+                VStack(spacing: 12) { familyAndTag }
             }
+            .buttonStyle(.bordered)
             if !person.notes.isBlank { Text(person.notes) }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder private var familyAndTag: some View {
+        // Also the way to one-person families, which have no row of their own in the group.
+        NavigationLink(value: Route.family(row.person.familyId)) {
+            Label("Family", systemImage: "person.2")
+        }
+        // The tag of the family.
+        Button { navigation.sheet = .chooseTag(familyId: row.person.familyId) } label: {
+            Label {
+                if let name = row.tagName, let color = row.tagColor {
+                    TagChip(name: name, color: color)
+                } else {
+                    Text("Tag")
+                }
+            } icon: {
+                Image(systemName: "tag")
+            }
+        }
+        .accessibilityLabel(Text("Tag"))
+        .accessibilityValue(row.tagName ?? "")
     }
 }
 
@@ -105,7 +139,7 @@ private struct ThumbnailMark: View {
 }
 
 /// One photo, as large as the screen allows.
-private struct PhotoView: View {
+struct PhotoView: View {
     let database: AppDatabase
     let photo: PhotoThumb
     @Environment(\.dismiss) private var dismiss

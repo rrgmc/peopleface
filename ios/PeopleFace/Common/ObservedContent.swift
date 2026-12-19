@@ -36,19 +36,20 @@ struct ObservedContent<Values: AsyncSequence & Sendable, Content: View>: View wh
     }
 }
 
-/// The same for one thing that can be deleted while its screen is open. The screen is then closed.
+/// The same for the screen of one thing, which is closed when the thing is deleted.
 struct ObservedDetail<Values: AsyncSequence & Sendable, Detail: Sendable, Content: View>: View
 where Values.Element == Detail? {
+    let route: Route
     let values: () -> Values
     @ViewBuilder let content: (Detail) -> Content
-    @Environment(\.dismiss) private var dismiss
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
         ObservedContent(values: values) { detail in
             if let detail {
                 content(detail)
             } else {
-                Color.clear.onAppear { dismiss() }
+                Color.clear.onAppear { navigation.close([route]) }
             }
         }
     }
