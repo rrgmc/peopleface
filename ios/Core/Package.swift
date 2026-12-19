@@ -7,6 +7,8 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "PeopleFaceCore", targets: ["PeopleFaceCore"]),
+        // Apart from the rest, so the share extension does not carry the database and its libraries.
+        .library(name: "PictureInbox", targets: ["PictureInbox"]),
     ],
     dependencies: [
         .package(url: "https://github.com/groue/GRDB.swift.git", exact: "7.12.1"),
@@ -20,6 +22,8 @@ let package = Package(
                 .product(name: "ZIPFoundation", package: "ZIPFoundation"),
             ]
         ),
+        .target(name: "PictureInbox"),
+        .testTarget(name: "PictureInboxTests", dependencies: ["PictureInbox"]),
         .testTarget(
             name: "PeopleFaceCoreTests",
             dependencies: ["PeopleFaceCore", .product(name: "ZIPFoundation", package: "ZIPFoundation")]

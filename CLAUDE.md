@@ -19,6 +19,9 @@ releases, changelog). This file holds only what is specific to this repository.
 - `swift test --package-path ios/Core`: only the Core tests.
 - To run on an iPhone, write `DEVELOPMENT_TEAM = <your Team ID>` in `ios/Local.xcconfig` (gitignored),
   then run the app from Xcode.
+- An app built by `ios/build.sh` has no App Group, so its share extension only shows an error. To try sharing in the
+  simulator, run the app from Xcode, or use `xcodebuild` with `CODE_SIGN_IDENTITY=-` and without
+  `CODE_SIGNING_ALLOWED=NO`.
 
 ## Layout
 
@@ -27,6 +30,8 @@ releases, changelog). This file holds only what is specific to this repository.
 - `ios/PLAN.md`: plan for the iOS app and the file formats both apps must share.
 - `ios/PeopleFace/`: SwiftUI screens, String Catalog, assets. `ios/PeopleFace.xcodeproj` uses
   synchronized folders: add a file to the folder, and do not edit the project for it.
+- `ios/ShareExtension/`: receives pictures from other apps. It has little memory: never decode a picture in it, and
+  link only `PictureInbox` of Core.
 - `ios/Core/`: Swift package with data, sharing and image code. It never imports UIKit or SwiftUI.
 - `ios/App.xcconfig`: bundle identifier, version default and signing setup.
 - `ios/Info.plist`: only the type of the group files; Xcode adds the rest from the build settings.

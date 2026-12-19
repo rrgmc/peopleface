@@ -1,5 +1,6 @@
 import AVFoundation
 import PeopleFaceCore
+import PictureInbox
 import SwiftUI
 
 /// Where pictures can come from.
@@ -49,6 +50,12 @@ enum TemporaryPictures {
         let target = try newFile()
         try FileManager.default.moveItem(at: file, to: target)
         return target
+    }
+
+    /// Takes over pictures from the share extension.
+    static func take(_ set: PictureSet) throws -> [URL] {
+        guard let inbox = PictureInbox.inAppGroup() else { throw CocoaError(.fileNoSuchFile) }
+        return try inbox.take(set, into: folder)
     }
 
     /// Removes what is left if the app was stopped while faces were cut out.
