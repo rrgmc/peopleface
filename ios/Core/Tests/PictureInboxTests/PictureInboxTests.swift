@@ -177,18 +177,21 @@ final class PictureInboxTests {
     // MARK: Reading and cleaning up
 
     @Test func takesOverOneSet() throws {
-        try addSet(2, at: .now)
-        try addSet(1, at: .now - 60)
+        try addSet(3, at: .now)
+        let new = try inbox.newSet(at: .now - 60)
+        for position in 0...1 { try new.add(try picture(position + 1), at: position) }
+        _ = try new.finish()
         let sets = inbox.sets()
-        #expect(try widths(sets.flatMap(\.pictures)) == [1, 2])
+        #expect(try widths(sets.flatMap(\.pictures)) == [1, 2, 3])
 
         let target = root.appending(path: "app/pictures")
         let taken = try inbox.take(sets[0], into: target)
-        #expect(try widths(taken) == [1])
-        #expect(taken.allSatisfy { $0.path().hasPrefix(target.path()) })
+        #expect(try widths(taken) == [1, 2])
+        // Only the pictures are there, so nothing is left once the caller deleted them.
+        #expect(try files.contentsOfDirectory(atPath: target.path()).sorted() == taken.map(\.lastPathComponent))
         #expect(inbox.sets() == [sets[1]])
         #expect(throws: (any Error).self) { try self.inbox.take(sets[0], into: target) }
-        #expect(try widths(taken) == [1])
+        #expect(try widths(taken) == [1, 2])
 
         inbox.delete(sets[1])
         inbox.delete(sets[1])

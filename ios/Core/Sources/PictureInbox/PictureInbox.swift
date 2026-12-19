@@ -73,15 +73,22 @@ public struct PictureInbox: Sendable {
         .sorted { ($0.id.milliseconds, $0.id.name) < ($1.id.milliseconds, $1.id.name) }
     }
 
-    /// Moves a set out of the inbox, into a new folder inside `target`, and returns the pictures at their new place,
-    /// in the same order. From then on they belong to the caller, who also deletes them.
+    /// Moves a set out of the inbox, and returns its pictures in the same order. They are files directly in `target`.
+    /// From then on they belong to the caller, who also deletes them.
     /// Throws when the set is not in the inbox any more.
     public func take(_ set: PictureSet, into target: URL) throws -> [URL] {
         let files = FileManager.default
         try files.createDirectory(at: target, withIntermediateDirectories: true)
+        // First all at once, so the inbox never has a part of a set.
         let taken = target.appending(path: set.id.name, directoryHint: .isDirectory)
         try files.moveItem(at: complete.appending(path: set.id.name, directoryHint: .isDirectory), to: taken)
-        return set.pictures.map { taken.appending(path: $0.lastPathComponent, directoryHint: .notDirectory) }
+        defer { try? files.removeItem(at: taken) }
+        return try set.pictures.map { picture in
+            let name = picture.lastPathComponent
+            let file = target.appending(path: "\(set.id.name)_\(name)", directoryHint: .notDirectory)
+            try files.moveItem(at: taken.appending(path: name, directoryHint: .notDirectory), to: file)
+            return file
+        }
     }
 
     /// Deletes a set that is not wanted. Does nothing when it is not in the inbox any more.
