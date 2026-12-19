@@ -8,7 +8,7 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: M0 is done. M1, M2 and M3 are built, but their checks on real phones are still to be done. M4 is next.
+Status: M0 is done. M1 to M5 are built, but the checks of M1 to M4 on real phones are still to be done. M6 is next.
 
 ## Decisions
 
@@ -167,21 +167,26 @@ the other photo actions; Core has the functions for them.
 `testdata/ios/group.peopleface` is a group written by the iOS code, and an Android test adds it. Still to be
 checked: a group sent from a real iPhone opens on a real Android phone.
 
-### M4: photos and cropping
+### M4: photos and cropping (built, four checks left)
 
-The largest milestone, and the one to try most on a real phone.
-
-- Photo sources and recent photos.
+- Photo sources: the photo library, files, the camera and recent photos, up to 10 pictures at once.
 - The crop screen: tap a face, drag the square or a corner, pinch to zoom, pan, previous and next face.
 - Its four uses: one person, a family, a group (with name search), and a group icon (no detection).
 - Several pictures in a row, and the question before leaving unsaved faces.
+- Photos of a person can be deleted or used as the thumbnail, a group icon can be changed or removed, and
+  Settings clears the recent photos.
 
-SwiftUI gestures may not tell one-finger and two-finger drags apart well enough. If so, use UIKit gesture
-recognizers for the canvas only. Keep face detection behind a protocol, so tests and the simulator
-can use fixed boxes.
+One UIKit gesture recognizer follows all fingers on the canvas, because SwiftUI gestures do not tell how many
+are down. The crop screen covers the whole screen, so no swipe can close it. Core holds the crop session, the
+coordinates and the gestures (`CropSession`, `CropViewport`, `CropGesture`), so tests can use fixed faces.
+In the simulator of iOS 27, Vision always fails, and the app then shows the square without faces.
 
-Done when faces from a real group photo can be assigned to a whole family, and the crops look like
-Android's.
+Still to be checked on a real iPhone:
+
+- face detection on real group photos, compared with Android;
+- the size of the crops: `faceScale` and `downShift` still have the Android values;
+- the camera;
+- how smooth the canvas is with a large photo.
 
 ### M5: search and quiz (built)
 

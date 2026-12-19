@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PeopleFace uses the camera to take a photo and cut faces out of it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O PeopleFace usa a câmera para tirar uma foto e recortar rostos dela."
+          }
+        }
+      }
+    },
     "PeopleFace group" : {
       "extractionState" : "manual",
       "localizations" : {

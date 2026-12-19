@@ -28,14 +28,24 @@ final class Navigation {
         case tags(groupId: Int64)
         case chooseTag(familyId: Int64)
         case shareGroup(GroupRecord, peopleCount: Int)
-        case photo(PhotoThumb)
+        case photo(PhotoThumb, personId: Int64, isThumbnail: Bool)
+        case photos(PhotoSource, CropUse)
+        case crop(CropRequest)
 
         var id: Self { self }
 
         /// Whether it can be closed for a received group. In the others, something could be lost.
         var givesWay: Bool {
             switch self {
-            case .settings, .photo: true
+            case .settings, .photo, .photos(.library, _), .photos(.files, _), .photos(.recent, _): true
+            default: false
+            }
+        }
+
+        /// Whether it covers the whole screen. Such a sheet cannot be closed with a swipe.
+        var isFullScreen: Bool {
+            switch self {
+            case .crop, .photos(.camera, _): true
             default: false
             }
         }
@@ -49,6 +59,12 @@ final class Navigation {
     }
     /// Whether to say that a change was not saved.
     var isShowingSaveFailure = false
+    /// Whether to say that the app may not use the camera.
+    var isShowingCameraProblem = false
+    /// Whether the menus offer the recent photos. Only sheets change them.
+    private(set) var hasRecentPhotos = !RecentPhotos().list().isEmpty
+    /// Opens when the sheet before it is closed.
+    private var nextSheet: Sheet?
     private var received: [ReceivedGroup] = []
 
     /// Takes a file from another app, or one chosen by the user, and shows it as soon as possible.
@@ -58,14 +74,40 @@ final class Navigation {
     }
 
     /// Received groups are shown one after another. One waits until a sheet that may hold something unsaved is closed.
-    /// Call this when a sheet was closed.
     func showNextReceivedGroup() {
-        if received.isEmpty || isSheetBusy { return }
+        if received.isEmpty || isSheetBusy || nextSheet != nil { return }
         guard let sheet else {
             sheet = .receivedGroup(received.removeFirst())
             return
         }
         if sheet.givesWay { self.sheet = nil } // Comes back here once it is closed.
+    }
+
+    /// Opens a sheet after the one that is open now.
+    func open(_ next: Sheet) {
+        if sheet == nil {
+            sheet = next
+        } else {
+            nextSheet = next
+            sheet = nil // `sheetClosed` goes on.
+        }
+    }
+
+    /// Call this when a sheet was closed.
+    func sheetClosed() {
+        hasRecentPhotos = !RecentPhotos().list().isEmpty
+        if let next = nextSheet {
+            nextSheet = nil
+            sheet = next
+        } else {
+            showNextReceivedGroup()
+        }
+    }
+
+    /// The open sheet, if it is of this kind. SwiftUI shows the two kinds in different ways.
+    subscript(isFullScreen isFullScreen: Bool) -> Sheet? {
+        get { sheet?.isFullScreen == isFullScreen ? sheet : nil }
+        set { if newValue != nil || sheet?.isFullScreen == isFullScreen { sheet = newValue } }
     }
 
     /// Closes the screens of things that were deleted, and all screens on top of them.
