@@ -1,0 +1,120 @@
+{
+  "groups": [
+    {
+      "format": "peopleface-group",
+      "version": 1,
+      "name": "Colégio Aurora",
+      "notes": "Gate opens at 7:30",
+      "icon": false,
+      "tags": [],
+      "families": [
+        {
+          "name": "",
+          "notes": "",
+          "people": [
+            {
+              "name": "Ângela",
+              "role": "ADULT",
+              "notes": "Grandma",
+              "placeholder": false,
+              "photos": [
+                4
+              ],
+              "thumbnail": 4
+            }
+          ]
+        },
+        {
+          "name": "Costa",
+          "notes": "",
+          "people": [
+            {
+              "name": "João",
+              "role": "ADULT",
+              "notes": "Coach · Plays \"tennis\" 🎾\non Sundays",
+              "placeholder": false,
+              "photos": []
+            },
+            {
+              "name": "José",
+              "role": "CHILD",
+              "notes": "",
+              "placeholder": false,
+              "photos": [
+                3
+              ],
+              "thumbnail": 3
+            }
+          ]
+        },
+        {
+          "name": "Silva",
+          "notes": "Moved here in May",
+          "people": [
+            {
+              "name": "Dad",
+              "role": "ADULT",
+              "notes": "",
+              "placeholder": false,
+              "photos": []
+            },
+            {
+              "name": "Márcia",
+              "role": "ADULT",
+              "notes": "",
+              "placeholder": false,
+              "photos": [
+                2
+              ],
+              "thumbnail": 2
+            },
+            {
+              "name": "Caio",
+              "role": "CHILD",
+              "notes": "",
+              "placeholder": false,
+              "photos": []
+            },
+            {
+              "name": "Bia",
+              "role": "CHILD",
+              "notes": "Likes chess",
+              "placeholder": false,
+              "photos": [
+                0,
+                1
+              ],
+              "thumbnail": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "peopleface-group",
+      "version": 1,
+      "name": "Tennis club",
+      "notes": "",
+      "icon": false,
+      "tags": [],
+      "families": [
+        {
+          "name": "",
+          "notes": "",
+          "people": [
+            {
+              "name": "Wilson",
+              "role": "ADULT",
+              "notes": "",
+              "placeholder": false,
+              "photos": [
+                5
+              ],
+              "thumbnail": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

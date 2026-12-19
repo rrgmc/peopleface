@@ -8,18 +8,11 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: nothing is built yet.
-
-> **Depends on "Share group" for Android**, which was still being written (uncommitted, no PDF or
-> screens yet) when this plan was made on 2026-12-19. What this plan says about the group file
-> describes that draft. Before M2, compare it with `GroupFile.kt` and `GroupSharing.kt` on `master`;
-> the merged code wins.
+Status: M0 is done. No iOS code exists yet; M1 is next and needs a Mac.
 
 ## Decisions
 
-Proposed, to confirm before M1:
-
-| Decision | Proposal | Why |
+| Decision | Choice | Why |
 |---|---|---|
 | Minimum iOS | 18 | Runs on every iPhone that iOS 17 does, and has the Swift version of Vision |
 | Devices | iPhone only at first | iPads still run it, in an iPhone-size window; an iPad layout can come later |
@@ -46,7 +39,7 @@ ios/
       Sharing/            group file reader and writer
       Image/              crop maths, decoding, JPEG output, face detection
   build.sh                tests Core, then builds the app for the simulator without signing
-testdata/                 sample files both apps test against (invented names, drawn faces)
+testdata/                 sample files both apps test against (see its README)
 ```
 
 Dependencies: GRDB, and [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) for the group file
@@ -56,7 +49,8 @@ The signing team goes in a gitignored `ios/Local.xcconfig`, never in the project
 
 ## Contract 1: the group file
 
-The normal way to exchange data between an iPhone and an Android phone.
+The normal way to exchange data between an iPhone and an Android phone. On Android it is written and read by
+`GroupFile.kt` and `GroupSharing.kt`.
 
 - Extension `peopleface`. A zip with `group.json`, optional `icon.jpg`, and `photos/N.jpg` with
   `thumbs/N.jpg` for each photo number N.
@@ -66,6 +60,8 @@ The normal way to exchange data between an iPhone and an Android phone.
 - `tag` is a position in `tags`; `thumbnail` is one of the person's `photos`.
 - Only `tag` and `thumbnail` may be missing. Always write every other key, with `""` or `[]` when empty.
 - `color` is ARGB as a **signed** 32-bit integer: opaque colors are negative.
+- Ignore unknown keys. A field added later must be optional when read, and `version` rises only when older apps
+  would misread the file.
 - A `version` above 1 means "update the app", which is a different message from "not a PeopleFace group".
 - The file comes from someone else. Check everything, and add the group in one transaction: all or
   nothing. Read entries only by the expected names; never extract the zip to disk.
@@ -82,7 +78,8 @@ Enforce the same limits as Android, when reading and when writing:
 | Whole file | 500 MB |
 
 Behaviour to keep: notes are left out unless the sender includes them; a reminder that faces are
-being shared comes first; receiving the same group twice makes a second copy.
+being shared comes first; receiving the same group twice makes a second copy, after
+saying that a group with this name exists.
 
 ## Contract 2: the database
 
@@ -124,40 +121,37 @@ group file format change. Until iOS supports the new version, backups from Andro
 Each one is a pull request (or a few) that leaves a working app, checked on a real iPhone where it
 says so.
 
-### M0: shared test data (Android side, after "Share group" is merged)
+### M0: shared test data (done)
 
-- A small invented group as `testdata/sample.peopleface`, and one database per schema version in
-  `testdata/db/`. Cover a tag, a placeholder name, accents, an icon, a person without photos, and a
-  person with two photos whose thumbnail is the second.
-- Android tests that read them.
-
-Done when the Android tests pass against the files. This step needs no Mac.
+`testdata/` holds a group file, a backup of every database version, and what an app must show for each.
+`SharedTestDataTest` reads them on Android, and fails when a database version has no sample.
 
 ### M1: project, database and backup
 
 - The project, the Core package, `build.sh`, and the CI job (see below).
 - Schema, migrations, queries, backup export and import, and a plain list of groups.
 
-Done when every database in `testdata/db/` opens with the right content, a backup made on iOS
+Done when every database in `testdata/db/` opens with the content of its `.json` file, a backup made on iOS
 passes an Android test, and a real Android backup opens on the iPhone.
 
 ### M2: browse, and receive a group
 
 - Groups, group, family and person screens, read-only, with tags, placeholder names and face sizes.
 - Open a `.peopleface` file: preview ("Club A, 32 people"), then add it as a new group. Declare the file
-  type so AirDrop, Files and WhatsApp offer PeopleFace, plus an "Import group" button as fallback.
+  type so AirDrop, Files and WhatsApp offer PeopleFace, plus "Add shared group" in the menu of the first screen as fallback.
 
 This comes before editing because it already makes the app useful at an event: an iPhone owner can
 receive a group from an Android phone.
 
-Done when a group sent from Android through WhatsApp opens on a real iPhone.
+Done when `testdata/sample.peopleface` is added with the right content, and a group sent from Android through
+WhatsApp opens on a real iPhone.
 
 ### M3: edit, and send a group
 
 - Add, edit and delete groups, families, people and tags; add several people at once; drag families
   into order; one-person families together under Individuals.
 - Share group: the group file and the PDF of faces and names, with the same choices and reminder as
-  Android.
+  Android. The PDF places faces as `SheetLayout.kt` does (port `SheetLayoutTest` too) and never has notes.
 
 Done when a group written by iOS passes an Android test and opens on a real Android phone.
 
@@ -213,7 +207,7 @@ Add the iOS commands and rules to `CLAUDE.md` in the same pull request.
 
 | Risk | What to do |
 |---|---|
-| WhatsApp on iOS may not offer PeopleFace for a `.peopleface` file | Try it on a real iPhone at the start of M2; the Import button and Files are the fallback |
+| WhatsApp on iOS may not offer PeopleFace for a `.peopleface` file | Try it on a real iPhone at the start of M2; Add shared group and Files are the fallback |
 | The two apps drift apart in format | Shared `testdata/`, and CI for both apps when it or the schemas change |
 | Vision finds fewer or other faces than ML Kit in large group photos | Compare both on the same photos early in M4 |
 | Vision may not work in the simulator | Check face detection on a real iPhone |
