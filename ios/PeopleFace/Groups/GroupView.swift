@@ -40,6 +40,9 @@ struct GroupView: View {
     private func menu(_ content: GroupContent) -> some View {
         Menu("More options", systemImage: "ellipsis") {
             let peopleCount = content.individuals.count + content.families.map(\.members.count).reduce(0, +)
+            Button("Quiz", systemImage: "person.fill.questionmark") {
+                navigation.path.append(.quiz(groupId: groupId, groupName: content.group.name))
+            }
             if peopleCount > 0 {
                 Button("Share group", systemImage: "square.and.arrow.up") {
                     navigation.sheet = .shareGroup(content.group, peopleCount: peopleCount)

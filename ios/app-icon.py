@@ -1,4 +1,4 @@
-"""Draws the app icon in its three iOS appearances from the Android launcher icon.
+"""Draws the app icon in its three iOS appearances, and its picture for the About screen, from the Android launcher icon.
 
 Run it after changing the Android icon. Needs rsvg-convert (librsvg) and Pillow: python ios/app-icon.py
 """
@@ -13,7 +13,8 @@ from PIL.PngImagePlugin import PngInfo
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "app/src/main/res"
-OUT = HERE / "PeopleFace/Assets.xcassets/AppIcon.appiconset"
+ASSETS = HERE / "PeopleFace/Assets.xcassets"
+OUT = ASSETS / "AppIcon.appiconset"
 SIZE = 1024
 VIEW_BOX = "18 18 72 72"  # the part of the 108 dp Android canvas that a launcher shows
 A = "{http://schemas.android.com/apk/res/android}"
@@ -60,17 +61,20 @@ def draw(drawable):
     return image
 
 
-def save(image, name, background=None):
+def save(image, name, background=None, folder=OUT):
     """With a background, the picture is opaque and has no alpha channel."""
     if background:
         image = Image.alpha_composite(Image.new("RGBA", image.size, background), image).convert("RGB")
     info = PngInfo()
     info.add(b"sRGB", b"\0")
-    image.save(OUT / name, optimize=True, pnginfo=info)
+    image.save(folder / name, optimize=True, pnginfo=info)
 
 
 colors = ET.parse(RES / "values/colors.xml").getroot()
 people = draw("ic_launcher_foreground.xml")
-save(people, "AppIcon.png", colors.find("color[@name='ic_launcher_background']").text)
+background = colors.find("color[@name='ic_launcher_background']").text
+save(people, "AppIcon.png", background)
+# An app cannot load its own icon in a good size.
+save(people.resize((384, 384)), "AboutIcon.png", background, ASSETS / "AboutIcon.imageset")
 save(people, "AppIcon-Dark.png")  # iOS puts its own dark background behind it
 save(draw("ic_launcher_monochrome.xml"), "AppIcon-Tinted.png", "#000000")  # grayscale, colored by iOS
