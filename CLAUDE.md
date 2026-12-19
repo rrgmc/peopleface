@@ -20,7 +20,9 @@ releases, changelog). This file holds only what is specific to this repository.
   `image/` (face detection, cropping), `ui/` (Compose screens).
 - `app/schemas/`: exported Room schemas, read by `MigrationTest`; commit the new one with every
   database version.
-- `docs/screenshots/`: README screenshots of made-up demo data.
+- `docs/`: the website, served by GitHub Pages from `master` as is (no build; every file in it is
+  public). Plain HTML in `index.html`; it loads nothing from other sites.
+- `docs/screenshots/`: README and website screenshots of made-up demo data.
 
 ## Rules
 
