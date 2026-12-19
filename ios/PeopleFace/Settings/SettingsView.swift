@@ -11,7 +11,7 @@ struct SettingsView: View {
     private enum Work { case exporting, importing }
 
     @State private var work: Work?
-    @State private var exportFile: ExportFile?
+    @State private var exportFile: ShareFile?
     @State private var wasShared = false
     @State private var isExportDone = false
     @State private var isChoosingFile = false
@@ -123,11 +123,19 @@ struct SettingsView: View {
         Task {
             defer { work = nil }
             do {
-                exportFile = try await ExportFile.make(from: database)
+                exportFile = try await ShareFile.make(named: backupName) { try await database.exportBackup(to: $0) }
             } catch {
                 show(.exporting)
             }
         }
+    }
+
+    /// The same name as on Android: `peopleface-yyyyMMdd-HHmm.db`.
+    private var backupName: String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyyMMdd-HHmm"
+        return "peopleface-\(formatter.string(from: .now)).db"
     }
 
     private func finishExport() {
