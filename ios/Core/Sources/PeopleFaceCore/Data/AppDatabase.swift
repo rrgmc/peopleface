@@ -54,6 +54,27 @@ public final class AppDatabase: Sendable {
         observe(Queries.groups)
     }
 
+    /// One group with its families, people and tags, like `groups()`. It is `nil` when there is no such group.
+    public func group(_ id: Int64) -> some AsyncSequence<GroupContent?, any Error> & Sendable {
+        observe { try GroupContent.fetch($0, id: id) }
+    }
+
+    /// One family with its people and tag, like `groups()`. It is `nil` when there is no such family.
+    public func family(_ id: Int64) -> some AsyncSequence<FamilyContent?, any Error> & Sendable {
+        observe { try FamilyContent.fetch($0, id: id) }
+    }
+
+    /// One person with the thumbnails of all their photos, like `groups()`. It is `nil` when there is no such
+    /// person.
+    public func person(_ id: Int64) -> some AsyncSequence<PersonContent?, any Error> & Sendable {
+        observe { try PersonContent.fetch($0, id: id) }
+    }
+
+    /// The photo in full size, as a JPEG file.
+    public func photoImage(_ id: Int64) async throws -> Data? {
+        try await queue.read { try Queries.photoImage($0, id: id) }
+    }
+
     /// Only the newest value matters to a screen, so older ones that were not read yet are dropped.
     func observe<Value: Sendable & Equatable>(
         _ fetch: @escaping @Sendable (Database) throws -> Value
@@ -67,9 +88,17 @@ public final class AppDatabase: Sendable {
 func inBackground<Value: Sendable>(
     _ work: @escaping @Sendable () throws -> Value
 ) async throws(DatabaseFileError) -> Value {
+    try await inBackground(mapError: { DatabaseFileError($0) }, work)
+}
+
+/// The same for work with errors of another type.
+func inBackground<Value: Sendable, Failure: Error>(
+    mapError: @escaping @Sendable (any Error) -> Failure,
+    _ work: @escaping @Sendable () throws -> Value
+) async throws(Failure) -> Value {
     let result = await withCheckedContinuation { continuation in
         DispatchQueue.global(qos: .userInitiated).async {
-            continuation.resume(returning: Result(catching: work).mapError { DatabaseFileError($0) })
+            continuation.resume(returning: Result(catching: work).mapError(mapError))
         }
     }
     return try result.get()

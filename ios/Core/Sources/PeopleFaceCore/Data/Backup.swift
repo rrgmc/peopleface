@@ -58,34 +58,17 @@ extension AppDatabase {
 
     /// Copies the bytes of the file, if it starts like an SQLite file.
     private func copyDatabaseFile(from source: URL, to target: URL) throws {
-        // Files chosen by the user may be outside the app, or not downloaded yet from a cloud drive.
-        let isScoped = source.startAccessingSecurityScopedResource()
-        defer { if isScoped { source.stopAccessingSecurityScopedResource() } }
-        var coordinationError: NSError?
-        var result = Result<Void, any Error>.success(())
-        NSFileCoordinator().coordinate(readingItemAt: source, error: &coordinationError) { url in
-            result = Result {
-                // Opening something like a pipe could wait forever.
-                let values = try url.resolvingSymlinksInPath().resourceValues(forKeys: [.isRegularFileKey])
-                guard values.isRegularFile == true else { throw DatabaseFileError.notPeopleFace }
-                let input = try FileHandle(forReadingFrom: url)
-                defer { try? input.close() }
-                let header = Data("SQLite format 3\0".utf8)
-                guard try input.read(upToCount: header.count) == header else {
-                    throw DatabaseFileError.notPeopleFace
-                }
-                try header.write(to: target)
-                let output = try FileHandle(forWritingTo: target)
-                defer { try? output.close() }
-                try output.seekToEnd()
-                while let chunk = try autoreleasepool(invoking: { try input.read(upToCount: 1 << 20) }),
-                      !chunk.isEmpty {
-                    try output.write(contentsOf: chunk)
-                }
+        try readOutsideFile(source, notAFile: DatabaseFileError.notPeopleFace) { input in
+            let header = Data("SQLite format 3\0".utf8)
+            guard try input.read(upToCount: header.count) == header else {
+                throw DatabaseFileError.notPeopleFace
             }
+            try header.write(to: target)
+            let output = try FileHandle(forWritingTo: target)
+            defer { try? output.close() }
+            try output.seekToEnd()
+            try input.forEachChunk { try output.write(contentsOf: $0) }
         }
-        if let coordinationError { throw coordinationError }
-        try result.get()
     }
 
     /// Checks the file at `url` and migrates it to the newest version. It comes from outside the app, so nothing

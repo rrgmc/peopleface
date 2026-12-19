@@ -7,7 +7,7 @@ struct BackupTests {
     private let folder: TemporaryFolder
     /// The database of the app, with one group of its own.
     private let database: AppDatabase
-    private let current = [SharedGroup(name: "Book club", notes: "Old data", icon: true, tags: [], families: [])]
+    private let current = [SharedGroup(name: "Book club", notes: "Old data", hasIcon: true, tags: [], families: [])]
 
     init() async throws {
         folder = try TemporaryFolder()
