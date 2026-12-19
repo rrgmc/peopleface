@@ -2,8 +2,8 @@
 
 App for Android and iPhone to remember people's names. Website: <https://rrgmc.github.io/peopleface/>
 
-Both apps do the same things. The iPhone app needs iOS 18 or later and has no download: see
-[Install on an iPhone](#install-on-an-iphone).
+Both apps do the same things. The iPhone app needs iOS 17 or later and has no download: see
+[Install on an iPhone](#install-on-an-iphone). It also runs on an iPad, in an iPhone-size window.
 
 - **Groups**: where people are from (kid's school, club A, club B…). A group can have an icon, cut from a
   picture like a face but without face detection (on Android, tap the icon in the group screen's title; on iPhone,
