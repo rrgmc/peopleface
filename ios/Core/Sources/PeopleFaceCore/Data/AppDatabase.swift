@@ -1,6 +1,9 @@
 import Foundation
 import GRDB
 
+/// The values of a query over time, for one reader. iOS 17 has no `some AsyncSequence` with a type of error.
+public typealias DatabaseValues<Value> = AsyncThrowingStream<Value, any Error>
+
 /// All the data of the app: one SQLite file, which the Android app can open too.
 ///
 /// Open it once, and use that one object everywhere. All its functions can be called from the main actor:
@@ -50,23 +53,23 @@ public final class AppDatabase: Sendable {
 
     /// The groups sorted by name, with the number of families and people in each: first as they are now, and
     /// then again after every change, including an import. It ends when the task is cancelled.
-    public func groups() -> some AsyncSequence<[GroupWithCounts], any Error> & Sendable {
+    public func groups() -> DatabaseValues<[GroupWithCounts]> {
         observe(Queries.groups)
     }
 
     /// One group with its families, people and tags, like `groups()`. It is `nil` when there is no such group.
-    public func group(_ id: Int64) -> some AsyncSequence<GroupContent?, any Error> & Sendable {
+    public func group(_ id: Int64) -> DatabaseValues<GroupContent?> {
         observe { try GroupContent.fetch($0, id: id) }
     }
 
     /// One family with its people and tag, like `groups()`. It is `nil` when there is no such family.
-    public func family(_ id: Int64) -> some AsyncSequence<FamilyContent?, any Error> & Sendable {
+    public func family(_ id: Int64) -> DatabaseValues<FamilyContent?> {
         observe { try FamilyContent.fetch($0, id: id) }
     }
 
     /// One person with the thumbnails of all their photos, like `groups()`. It is `nil` when there is no such
     /// person.
-    public func person(_ id: Int64) -> some AsyncSequence<PersonContent?, any Error> & Sendable {
+    public func person(_ id: Int64) -> DatabaseValues<PersonContent?> {
         observe { try PersonContent.fetch($0, id: id) }
     }
 
@@ -84,9 +87,13 @@ public final class AppDatabase: Sendable {
     /// Only the newest value matters to a screen, so older ones that were not read yet are dropped.
     func observe<Value: Sendable & Equatable>(
         _ fetch: @escaping @Sendable (Database) throws -> Value
-    ) -> AsyncValueObservation<Value> {
-        ValueObservation.tracking(fetch).removeDuplicates()
-            .values(in: queue, bufferingPolicy: .bufferingNewest(1))
+    ) -> DatabaseValues<Value> {
+        AsyncThrowingStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
+            let observation = ValueObservation.tracking(fetch).removeDuplicates().start(
+                in: queue, scheduling: .task,
+                onError: { continuation.finish(throwing: $0) }, onChange: { continuation.yield($0) })
+            continuation.onTermination = { _ in observation.cancel() }
+        }
     }
 }
 
