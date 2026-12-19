@@ -179,6 +179,7 @@ checked: a group sent from a real iPhone opens on a real Android phone.
 One UIKit gesture recognizer follows all fingers on the canvas, because SwiftUI gestures do not tell how many
 are down. The crop screen covers the whole screen, so no swipe can close it. Core holds the crop session, the
 coordinates and the gestures (`CropSession`, `CropViewport`, `CropGesture`), so tests can use fixed faces.
+In the simulator of iOS 27, Vision always fails, and the app then shows the square without faces.
 
 Still to be checked on a real iPhone:
 
