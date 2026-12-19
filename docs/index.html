@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PeopleFace: remember people's names</title>
-<meta name="description" content="A free Android app to remember the names of the people you meet: groups, families, face photos and a quiz. It works offline and keeps everything on your phone.">
+<meta name="description" content="A free app for Android and iPhone to remember the names of the people you meet: groups, families, face photos and a quiz. It works offline and keeps everything on your phone.">
 <meta name="theme-color" content="#EFC75E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PeopleFace">
-<meta property="og:description" content="A free Android app to remember the names of the people you meet: groups, families, face photos and a quiz.">
+<meta property="og:description" content="A free app for Android and iPhone to remember the names of the people you meet: groups, families, face photos and a quiz.">
 <meta property="og:url" content="https://rrgmc.github.io/peopleface/">
 <meta property="og:image" content="https://rrgmc.github.io/peopleface/icon.png">
 <link rel="canonical" href="https://rrgmc.github.io/peopleface/">
@@ -123,7 +123,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
         <h1>Remember people’s names</h1>
         <p>The parents at school, the people at the club, the new faces at work. PeopleFace keeps their faces and names together, and quizzes you until they stick.</p>
         <a class="button" href="https://github.com/rrgmc/peopleface/releases/latest">Download for Android</a>
-        <p class="note">Free and open source. Android 8.0 or later.</p>
+        <p class="note">Free and open source. Android 8.0 or later. For an iPhone with iOS 18 or later, <a href="#iphone">build it with Xcode</a>.</p>
       </div>
       <img class="people" src="people.svg" width="750" height="570" alt="Three people; the one in front wears a name tag">
     </div>
@@ -147,7 +147,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <section class="feature">
       <div class="text">
         <h2>Faces cut from the photos you have</h2>
-        <p>Pick a picture, or share one from your gallery. The app finds the faces in it; tap the person you want and adjust the square if needed. One group picture can fill in a whole family.</p>
+        <p>Pick a picture, or share up to 10 from your gallery. The app finds the faces in it; tap the person you want and adjust the square if needed. One group picture can fill in a whole family.</p>
         <p>Each person can have several photos and a note. If you don’t know a name yet, save a placeholder such as “Dad”. It stays out of search and the quiz until you find out.</p>
       </div>
       <div class="phones">
@@ -168,18 +168,18 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
       </div>
     </section>
   </div>
-  <p class="demo wrap">The people in these screenshots are made up.</p>
+  <p class="demo wrap">The screenshots show the Android app. The people in them are made up.</p>
 
   <section class="private" id="privacy">
     <div class="wrap">
       <div>
         <h2>It all stays on your phone</h2>
         <dl>
-          <div><dt>No internet access</dt><dd>The app doesn’t ask Android for network permission. Faces are detected on the phone.</dd></div>
+          <div><dt>No internet access</dt><dd>The app doesn’t use the network, and on Android it doesn’t ask for permission to. Faces are detected on the phone.</dd></div>
           <div><dt>No account</dt><dd>There is nothing to sign up for. Install it and add people.</dd></div>
           <div><dt>Only the faces are saved</dt><dd>The database holds the cropped faces, not the original pictures. The last 10 pictures you used stay on the phone for reuse, and you can clear them.</dd></div>
-          <div><dt>You choose what to share</dt><dd>Send a group to someone as a file for the app, or as a PDF of faces and names. Nothing leaves the phone until you do, and your notes are left out unless you add them.</dd></div>
-          <div><dt>One backup file</dt><dd>Export everything, photos included, to a single file. Import it on this phone or another one.</dd></div>
+          <div><dt>You choose what to share</dt><dd>Send a group to someone as a file for the app, on Android or iPhone, or as a PDF of faces and names. Nothing leaves the phone until you do, and your notes are left out unless you add them.</dd></div>
+          <div><dt>One backup file</dt><dd>Export everything, photos included, to a single file. Import it on this phone or another one, Android or iPhone.</dd></div>
         </dl>
       </div>
       <img src="screenshots/settings.png" width="540" height="1200" loading="lazy" alt="Settings, with buttons to export and import the database and to clear recent photos">
@@ -188,7 +188,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
   <section class="wrap install" id="install">
     <div>
-      <h2>Install it</h2>
+      <h2>Install on Android</h2>
       <ol>
         <li>On your phone, open the <a href="https://github.com/rrgmc/peopleface/releases/latest">latest release</a>.</li>
         <li>Under Assets, download the file that ends in <strong>.apk</strong>.</li>
@@ -198,6 +198,19 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <div class="update">
       <h3>Updating from version 1.24 or older</h3>
       <p>Those versions were signed with a different key, so Android won’t install a new one over them. Export the database in Settings, uninstall the app, install the new version and import the database.</p>
+    </div>
+    <div id="iphone">
+      <h2>Install on iPhone</h2>
+      <p>There is no download for iPhone. You build the app on a Mac with Xcode and sign it with your own Apple account.</p>
+      <ol>
+        <li>Get the <a href="https://github.com/rrgmc/peopleface">source code</a>.</li>
+        <li>Write your Team ID in the file <strong>ios/Local.xcconfig</strong>, and replace the project’s identifiers with your own. The <a href="https://github.com/rrgmc/peopleface#install-on-an-iphone">README</a> shows how.</li>
+        <li>Open the project in Xcode and run it on your iPhone.</li>
+      </ol>
+    </div>
+    <div class="update">
+      <h3>With a free Apple account</h3>
+      <p>An app signed with a free Apple account stops opening after 7 days. Run it from Xcode again to renew it.</p>
     </div>
   </section>
 </main>

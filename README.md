@@ -1,34 +1,43 @@
 # PeopleFace
 
-Android app to remember people's names. Website: <https://rrgmc.github.io/peopleface/>
+App for Android and iPhone to remember people's names. Website: <https://rrgmc.github.io/peopleface/>
+
+Both apps do the same things. The iPhone app needs iOS 18 or later and has no download: see
+[Install on an iPhone](#install-on-an-iphone).
 
 - **Groups**: where people are from (kid's school, club A, club B…). A group can have an icon, cut from a
-  picture like a face but without face detection (tap the icon in the group screen's title).
+  picture like a face but without face detection (on Android, tap the icon in the group screen's title; on iPhone,
+  group menu → Set icon).
 - **Families** inside a group: father, mother, any number of kids, or other people (grandma, nanny…).
   A family can be a single person, and the family name is optional.
   Long-press a family in the group screen and drag it to put the families in your own order.
 - **Tags**: short colored labels defined per group (group menu → Tags). A family can have one tag (set on the family or person screen), shown
   next to its name, or on the person's picture for people on their own.
 - **People** have a thumbnail and multiple photos. Each photo is a face cut from a larger picture:
-  the app detects faces on-device (ML Kit, works offline), you tap the person you want and adjust the square if needed.
+  the app detects faces on the phone (works offline), you tap the person you want and adjust the square if needed.
   With **Faces from a photo** on a family screen, you can cut every family member out of a single group picture.
+- **Pictures from other apps**: share up to 10 pictures to PeopleFace from your gallery or another app. On iPhone,
+  then open PeopleFace to continue.
 - **Placeholder names**: when a real name isn't known yet, keep a label such as "Dad" and mark it as a placeholder
   (the ? next to the name, or the checkbox when editing). It's shown in italics and left out of search and the quiz.
 - **Search** across names, families, groups, tags and notes (ignores accents).
 - **Quiz**: multiple choice or flashcards, per group or across all groups.
-- **Share a group** (group menu → Share group) with Quick Share, WhatsApp, email or any other app, in one of two ways:
+- **Share a group** (group menu → Share group) with Quick Share, AirDrop, WhatsApp, email or any other app, in one of two ways:
   - a group file (`.peopleface`) for people who have the app. They open it, or use Add shared group in the menu of the
     first screen, and it is added as a new group next to their own. Your notes are only included if you say so.
+    The file works between Android and iPhone.
   - a PDF with the faces and names, which opens anywhere.
 - **Backup**: everything, including photos, lives in one SQLite file (`peopleface.db`).
-  Settings → Export / Import database.
+  Settings → Export / Import database. The same file moves everything to another phone, Android or iPhone.
+  Importing replaces what is on that phone.
 - **About**: Settings → About shows the app version, author and a link to the source code.
 
-Only the cropped faces are stored (512 px JPEG + 192 px thumbnail); original pictures are not kept.
+Only the cropped faces are stored (512 px JPEG + 192 px thumbnail); original pictures are not kept, except the
+last 10 you used, which stay on the phone until you clear them. Nothing leaves the phone by itself.
 
 ## Screenshots
 
-The people in these screenshots are made-up demo data with drawn avatars.
+The screenshots show the Android app. The people in them are made-up demo data with drawn avatars.
 
 | Groups | Families | Family | Person |
 |:---:|:---:|:---:|:---:|
@@ -38,7 +47,29 @@ The people in these screenshots are made-up demo data with drawn avatars.
 |:---:|:---:|:---:|:---:|:---:|
 | <img src="docs/screenshots/quiz.png" width="200" alt="Quiz, multiple choice"> | <img src="docs/screenshots/flashcard.png" width="200" alt="Quiz, flashcard"> | <img src="docs/screenshots/search.png" width="200" alt="Search"> | <img src="docs/screenshots/tags.png" width="200" alt="Tags of a group"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings with backup"> |
 
-## Build
+## Install on an iPhone
+
+The iPhone app is not on TestFlight or the App Store, and the releases contain only the Android APK. To use it, build it
+on a Mac with Xcode and sign it with your own Apple account. It has not been tested on a real iPhone yet.
+
+1. Get the source code: `git clone https://github.com/rrgmc/peopleface.git`
+2. Add your Apple account to Xcode, in its Settings.
+3. Create the file `ios/Local.xcconfig` with your Team ID and a bundle identifier of your own. The identifiers in the
+   project belong to its author's account.
+
+   ```
+   DEVELOPMENT_TEAM = XXXXXXXXXX
+   PRODUCT_BUNDLE_IDENTIFIER = com.example.peopleface
+   ```
+
+4. In the files under `ios/`, replace the App Group `group.com.rrgmc.peopleface` with one of your own, such as
+   `group.com.example.peopleface`. Use the same one everywhere. The app needs it to receive pictures from other apps.
+5. Open `ios/PeopleFace.xcodeproj` in Xcode, choose the `PeopleFace` scheme and your iPhone, and run the app. If the
+   iPhone asks for Developer Mode, turn it on in Settings → Privacy & Security.
+
+An app signed with a free Apple account stops opening after 7 days. Run it from Xcode again to renew it.
+
+## Build for Android
 
 Requirements: JDK 17 and the Android SDK (platform 35).
 
@@ -58,6 +89,7 @@ notes. A tag `vX.Y.Z-rc.N` is published as a prerelease.
 It can also be run manually from the Actions tab. A manual run publishes the release APK as the
 `latest` prerelease, which is replaced on every run.
 Either way the APK can be downloaded from the repository's Releases page, including from a phone.
+Releases do not contain the iPhone app.
 
 ## Structure
 
@@ -68,11 +100,12 @@ app/src/main/java/com/rrgmc/peopleface/
   share/          PDF of faces and names
   image/          FaceDetector (ML Kit), CropMath, ImageUtils
   ui/             Compose screens: groups, families, family, person, tags, crop, search, quiz, settings
+ios/              the iPhone app, in Swift and SwiftUI
 ```
 
 ## Signing
 
-Release builds are signed with a private key that is not in the repository. Gradle reads it from four properties:
+Android release builds are signed with a private key that is not in the repository. Gradle reads it from four properties:
 
 ```
 peopleface.signing.storeFile=/path/to/keystore.jks
