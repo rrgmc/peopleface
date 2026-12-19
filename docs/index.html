@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeopleFace: remember people's names</title>
+<meta name="description" content="A free Android app to remember the names of the people you meet: groups, families, face photos and a quiz. It works offline and keeps everything on your phone.">
+<meta name="theme-color" content="#EFC75E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PeopleFace">
+<meta property="og:description" content="A free Android app to remember the names of the people you meet: groups, families, face photos and a quiz.">
+<meta property="og:url" content="https://rrgmc.github.io/peopleface/">
+<meta property="og:image" content="https://rrgmc.github.io/peopleface/icon.png">
+<link rel="canonical" href="https://rrgmc.github.io/peopleface/">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+/* Colours come from the launcher icon: yellow ground, navy jumper, red name tag. */
+:root {
+  color-scheme: light dark;
+  --yellow: #efc75e; --navy: #253a5e; --red: #e53935;
+  --bg: #fff; --ink: #1c2a44; --soft: #4d5a72; --line: #d9dde5; --link: #253a5e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131b2a; --ink: #f1f3f8; --soft: #b4bdce; --line: #34405a; --link: #efc75e; }
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.6 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 68px); letter-spacing: -.02em; }
+h2 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -.015em; }
+h3 { font-size: 19px; line-height: 1.3; }
+p { margin: 14px 0 0; max-width: 60ch; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+.hero { background: var(--yellow); color: #1c2a44; overflow: hidden; }
+.hero a { color: inherit; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-block: 14px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav a:first-child { margin-right: auto; font-weight: 700; font-size: 20px; }
+.hero-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 40px; align-items: end; }
+.pitch { align-self: center; padding-block: 48px 72px; }
+.pitch p { font-size: 20px; line-height: 1.5; }
+.hero .button {
+  display: inline-flex; align-items: center; min-height: 54px; margin-top: 28px; padding: 0 28px;
+  border-radius: 27px; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none;
+}
+.hero .button:hover { background: #1a2b49; }
+.pitch .note { font-size: 15px; }
+.people { width: 100%; }
+
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-block: 88px; border-bottom: 1px solid var(--line); }
+.feature:nth-child(even) .text { order: 2; }
+.feature:last-child { border-bottom: 0; }
+.feature p { color: var(--soft); }
+.phones { display: flex; justify-content: center; gap: 24px; }
+.phones img, .private img {
+  width: 100%; max-width: 250px; border: 6px solid #1c2a44; border-radius: 20px; background: #faf8ff;
+}
+.phones img { flex: 0 1 250px; }
+.phones img + img { margin-top: 48px; margin-bottom: -48px; }
+.demo { margin-top: 0; padding-bottom: 56px; max-width: none; color: var(--soft); font-size: 15px; }
+@media (prefers-color-scheme: dark) { .phones img { border-color: #3a4867; } }
+
+.private { background: var(--navy); color: #fff; }
+.private .wrap { display: grid; grid-template-columns: 1fr 300px; gap: 64px; align-items: center; padding-block: 80px; }
+.private dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; margin: 36px 0 0; }
+.private dt { font-weight: 700; color: var(--yellow); }
+.private dd { margin: 6px 0 0; color: #dfe5f0; }
+.private img { justify-self: center; border-color: #101a2d; }
+
+.install { padding-block: 88px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.install ol { margin: 20px 0 0; padding-left: 1.3em; }
+.install li { margin-top: 10px; padding-left: 6px; }
+.install li::marker { font-weight: 700; }
+.update { align-self: start; padding: 0 0 0 28px; border-left: 1px solid var(--line); }
+.update p { color: var(--soft); }
+
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-block: 24px; align-items: center; }
+footer span { margin-right: auto; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 820px) {
+  .hero-grid, .feature, .private .wrap, .install { grid-template-columns: 1fr; }
+  .hero-grid { gap: 0; }
+  .pitch { padding-block: 24px 36px; }
+  .people { max-width: 520px; margin-inline: auto; }
+  .feature { gap: 36px; padding-block: 60px; }
+  .feature:nth-child(even) .text { order: 0; }
+  .phones { gap: 14px; }
+  .phones img, .private img { border-width: 4px; border-radius: 14px; }
+  .phones img + img { margin-block: 0; }
+  .private .wrap { gap: 44px; padding-block: 60px; }
+  .install { padding-block: 60px; }
+  .update { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 480px) {
+  .private dl { grid-template-columns: 1fr; }
+  nav a:first-child { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="./">PeopleFace</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/rrgmc/peopleface">GitHub</a>
+    </nav>
+    <div class="hero-grid">
+      <div class="pitch">
+        <h1>Remember people’s names</h1>
+        <p>The parents at school, the people at the club, the new faces at work. PeopleFace keeps their faces and names together, and quizzes you until they stick.</p>
+        <a class="button" href="https://github.com/rrgmc/peopleface/releases/latest">Download for Android</a>
+        <p class="note">Free and open source. Android 8.0 or later.</p>
+      </div>
+      <img class="people" src="people.svg" width="750" height="570" alt="Three people; the one in front wears a name tag">
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="features">
+    <section class="feature">
+      <div class="text">
+        <h2>Sorted the way you know them</h2>
+        <p>Make a group for each place people are from, such as a school, a club or the office. Inside it, keep families together: parents, kids, grandparents, the nanny. Someone on their own works too.</p>
+        <p>Colored tags mark what matters in that group, like a class or who takes the bus, and you can drag families into your own order.</p>
+      </div>
+      <div class="phones">
+        <img src="screenshots/groups.png" width="540" height="1200" alt="The list of groups: a school, an office and a tennis club">
+        <img src="screenshots/families.png" width="540" height="1200" alt="The families of a school group, with faces, names and colored tags">
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="text">
+        <h2>Faces cut from the photos you have</h2>
+        <p>Pick a picture, or share one from your gallery. The app finds the faces in it; tap the person you want and adjust the square if needed. One group picture can fill in a whole family.</p>
+        <p>Each person can have several photos and a note. If you don’t know a name yet, save a placeholder such as “Dad”. It stays out of search and the quiz until you find out.</p>
+      </div>
+      <div class="phones">
+        <img src="screenshots/family.png" width="540" height="1200" loading="lazy" alt="A family with its three members">
+        <img src="screenshots/person.png" width="540" height="1200" loading="lazy" alt="A person with two photos, a family, a tag and a note">
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="text">
+        <h2>A quiz before you see them again</h2>
+        <p>Practice one group or all of them, with multiple choice or flashcards.</p>
+        <p>And when you only remember part of it, search looks through names, families, groups, tags and notes, and ignores accents.</p>
+      </div>
+      <div class="phones">
+        <img src="screenshots/quiz.png" width="540" height="1200" loading="lazy" alt="A multiple choice question with the right name in green">
+        <img src="screenshots/search.png" width="540" height="1200" loading="lazy" alt="Search results for the letters a, n">
+      </div>
+    </section>
+  </div>
+  <p class="demo wrap">The people in these screenshots are made up.</p>
+
+  <section class="private" id="privacy">
+    <div class="wrap">
+      <div>
+        <h2>It all stays on your phone</h2>
+        <dl>
+          <div><dt>No internet access</dt><dd>The app doesn’t ask Android for network permission. Faces are detected on the phone.</dd></div>
+          <div><dt>No account</dt><dd>There is nothing to sign up for. Install it and add people.</dd></div>
+          <div><dt>Only the faces are saved</dt><dd>The database holds the cropped faces, not the original pictures. The last 10 pictures you used stay on the phone for reuse, and you can clear them.</dd></div>
+          <div><dt>One backup file</dt><dd>Export everything, photos included, to a single file. Import it on this phone or another one.</dd></div>
+        </dl>
+      </div>
+      <img src="screenshots/settings.png" width="540" height="1200" loading="lazy" alt="Settings, with buttons to export and import the database and to clear recent photos">
+    </div>
+  </section>
+
+  <section class="wrap install" id="install">
+    <div>
+      <h2>Install it</h2>
+      <ol>
+        <li>On your phone, open the <a href="https://github.com/rrgmc/peopleface/releases/latest">latest release</a>.</li>
+        <li>Under Assets, download the file that ends in <strong>.apk</strong>.</li>
+        <li>Open it. If Android asks, allow your browser to install apps.</li>
+      </ol>
+    </div>
+    <div class="update">
+      <h3>Updating from version 1.24 or older</h3>
+      <p>Those versions were signed with a different key, so Android won’t install a new one over them. Export the database in Settings, uninstall the app, install the new version and import the database.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PeopleFace by Rangel Reale. MIT license.</span>
+    <a href="https://github.com/rrgmc/peopleface">Source code</a>
+    <a href="https://github.com/rrgmc/peopleface/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/rrgmc/peopleface/issues">Report a problem</a>
+  </div>
+</footer>
+</body>
+</html>
