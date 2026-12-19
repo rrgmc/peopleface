@@ -55,6 +55,13 @@ struct CropSessionTests {
         _ sources: [URL], _ use: CropSession.Use = .people,
         detector: any FaceDetector = FixedFaceDetector(faces)
     ) -> CropSession {
+        session(sources.map { .file($0) }, use, detector: detector)
+    }
+
+    private func session(
+        _ sources: [PictureSource], _ use: CropSession.Use = .people,
+        detector: any FaceDetector = FixedFaceDetector(faces)
+    ) -> CropSession {
         CropSession(sources: sources, use: use, detector: detector, recentPhotos: recent) { [stored] in stored.add($0) }
     }
 
@@ -157,6 +164,41 @@ struct CropSessionTests {
         session.nextPhoto()
         try await finishLoading(session)
         #expect(session.picture != nil)
+    }
+
+    @Test func picturesAreLoadedWhenItIsTheirTurn() async throws {
+        let first = try source(width: 900), third = try source(width: 700)
+        let session = session([.loading { first }, .loading { throw Failure() }, .loading { third }])
+        #expect(exists(first))
+        try await loaded(session)
+        #expect(session.picture?.width == 900)
+        session.nextPhoto()
+        try await finishLoading(session)
+        guard case .failed(is Failure) = session.state else {
+            Issue.record("Wrong state: \(session.state)")
+            return
+        }
+        session.nextPhoto()
+        try await finishLoading(session)
+        #expect(session.picture?.width == 700)
+        #expect(!exists(first) && !exists(third))
+    }
+
+    @Test func closingWhileAPictureIsLoadedDeletesIt() async throws {
+        let file = try source()
+        let (started, continuation) = AsyncStream.makeStream(of: Void.self)
+        let session = session([.loading {
+            continuation.yield()
+            try? await Task.sleep(for: .seconds(60)) // Like a system function that cannot be stopped.
+            return file
+        }])
+        session.start()
+        var starts = started.makeAsyncIterator()
+        await starts.next()
+        session.close()
+        for _ in 0..<2000 where exists(file) { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(!exists(file))
+        #expect(recent.list().isEmpty && session.picture == nil)
     }
 
     @Test func closingDeletesTheTemporaryFiles() async throws {
@@ -299,7 +341,7 @@ struct CropSessionTests {
 
     @Test func failedSaveChangesNothing() async throws {
         let session = CropSession(
-            sources: [try source()], use: .people, detector: FixedFaceDetector(Self.faces), recentPhotos: recent
+            sources: [.file(try source())], use: .people, detector: FixedFaceDetector(Self.faces), recentPhotos: recent
         ) { _ in throw Failure() }
         try await loaded(session)
         session.target = 5

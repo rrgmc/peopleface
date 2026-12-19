@@ -2,6 +2,15 @@ import CoreGraphics
 import Foundation
 import Observation
 
+/// Where a crop session gets one of its pictures.
+public enum PictureSource: Sendable {
+    /// One of the recent photos, or a temporary file, which the session deletes.
+    case file(URL)
+    /// Makes a temporary file when it is the turn of this picture, as when it has to be downloaded first. The session
+    /// deletes the file.
+    case loading(@Sendable () async throws -> URL)
+}
+
 /// Cuts faces out of one or more pictures, one picture at a time. Only the cropped faces are saved.
 ///
 /// Every picture is first turned into one of the `RecentPhotos`, in the background and in order, so pictures that
@@ -31,7 +40,7 @@ public final class CropSession {
     }
 
     public let use: Use
-    @ObservationIgnored private let sources: [URL]
+    @ObservationIgnored private let sources: [PictureSource]
     @ObservationIgnored private let detector: any FaceDetector
     @ObservationIgnored private let recentPhotos: RecentPhotos
     @ObservationIgnored private let store: @Sendable (Cut) async throws -> Void
@@ -56,9 +65,9 @@ public final class CropSession {
     /// Everyone who got a face, from any of the pictures.
     public private(set) var savedFor: Set<Int64> = []
 
-    /// `sources` are recent photos, or temporary files that this session deletes. Nothing happens before `start`.
+    /// Nothing happens before `start`.
     public init(
-        sources: [URL], use: Use, detector: any FaceDetector = VisionFaceDetector(),
+        sources: [PictureSource], use: Use, detector: any FaceDetector = VisionFaceDetector(),
         recentPhotos: RecentPhotos = RecentPhotos(), store: @escaping @Sendable (Cut) async throws -> Void
     ) {
         self.sources = sources
@@ -103,20 +112,28 @@ public final class CropSession {
         isClosed = true
         loadTask?.cancel()
         for task in prepared { task.cancel() }
-        for source in sources where !recentPhotos.contains(source) { try? FileManager.default.removeItem(at: source) }
+        for case .file(let url) in sources where !recentPhotos.contains(url) {
+            try? FileManager.default.removeItem(at: url)
+        }
     }
 
     public func nextPhoto() {
         if hasNextPhoto && !isSaving { load(photoIndex + 1) }
     }
 
-    private nonisolated static func recentPhoto(of source: URL, in recentPhotos: RecentPhotos) async throws -> URL {
-        if recentPhotos.contains(source) {
-            recentPhotos.touch(source)
-            return source
+    private nonisolated static func recentPhoto(
+        of source: PictureSource, in recentPhotos: RecentPhotos
+    ) async throws -> URL {
+        let file = switch source {
+        case .file(let url): url
+        case .loading(let load): try await load()
         }
-        defer { try? FileManager.default.removeItem(at: source) }
-        return try await recentPhotos.add(SourcePicture.decode(source))
+        if recentPhotos.contains(file) {
+            recentPhotos.touch(file)
+            return file
+        }
+        defer { try? FileManager.default.removeItem(at: file) }
+        return try await recentPhotos.add(SourcePicture.decode(file))
     }
 
     private func load(_ index: Int) {
