@@ -59,6 +59,8 @@ android {
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // SharedTestDataTest reads these; without this, Gradle would skip the tests after changing them.
+        unitTests.all { it.inputs.dir(rootProject.file("testdata")) }
     }
 }
 
