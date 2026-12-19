@@ -31,6 +31,52 @@
         }
       }
     },
+    "%lld faces found." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld face found."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld faces found."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rostos encontrados."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rosto encontrado."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rostos encontrados."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld families" : {
       "localizations" : {
         "en" : {
@@ -70,6 +116,52 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld famílias"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more selected photos will be skipped (they stay in Recent photos)." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more selected photo will be skipped (it stays in Recent photos)."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more selected photos will be skipped (they stay in Recent photos)."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld outras fotos selecionadas serão puladas (elas ficam em Fotos recentes)."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld outra foto selecionada será pulada (ela fica em Fotos recentes)."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld outras fotos selecionadas serão puladas (elas ficam em Fotos recentes)."
                 }
               }
             }
@@ -153,6 +245,16 @@
         }
       }
     },
+    "Add photo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar foto"
+          }
+        }
+      }
+    },
     "Add shared group" : {
       "localizations" : {
         "pt-BR" : {
@@ -193,6 +295,16 @@
         }
       }
     },
+    "Allow the camera for PeopleFace in the Settings of this phone." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita a câmera para o PeopleFace nos Ajustes deste celular."
+          }
+        }
+      }
+    },
     "Backup" : {
       "localizations" : {
         "pt-BR" : {
@@ -213,6 +325,16 @@
         }
       }
     },
+    "Change icon" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar ícone"
+          }
+        }
+      }
+    },
     "Check that this phone has free space, then try again." : {
       "localizations" : {
         "pt-BR" : {
@@ -229,6 +351,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criança"
+          }
+        }
+      }
+    },
+    "Clear recent photos (%lld)" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar fotos recentes (%lld)"
           }
         }
       }
@@ -269,6 +401,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível abrir este arquivo."
+          }
+        }
+      }
+    },
+    "Could not open this image." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir esta imagem."
           }
         }
       }
@@ -319,6 +461,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crie um grupo para cada lugar onde você conhece pessoas: a escola do seu filho, um clube, o trabalho…"
+          }
+        }
+      }
+    },
+    "Cut out the face" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recortar o rosto"
           }
         }
       }
@@ -383,12 +535,32 @@
         }
       }
     },
+    "Delete photo?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir foto?"
+          }
+        }
+      }
+    },
     "Delete tag?" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Excluir etiqueta?"
+          }
+        }
+      }
+    },
+    "Drag the square or a corner to choose the icon, pinch to zoom." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arraste o quadrado ou um canto para escolher o ícone, faça pinça para ampliar."
           }
         }
       }
@@ -483,12 +655,38 @@
         }
       }
     },
+    "Face %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Face %1$lld of %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosto %1$lld de %2$lld"
+          }
+        }
+      }
+    },
     "Face size" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho dos rostos"
+          }
+        }
+      }
+    },
+    "Faces from a photo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rostos de uma foto"
           }
         }
       }
@@ -523,12 +721,42 @@
         }
       }
     },
+    "From files" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos arquivos"
+          }
+        }
+      }
+    },
+    "From gallery" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da galeria"
+          }
+        }
+      }
+    },
     "Group for PeopleFace" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grupo para o PeopleFace"
+          }
+        }
+      }
+    },
+    "Group icon" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ícone do grupo"
           }
         }
       }
@@ -593,6 +821,26 @@
         }
       }
     },
+    "Leave" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair"
+          }
+        }
+      }
+    },
+    "Leave this photo?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair desta foto?"
+          }
+        }
+      }
+    },
     "Manage tags" : {
       "localizations" : {
         "pt-BR" : {
@@ -619,6 +867,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mover para baixo"
+          }
+        }
+      }
+    },
+    "Move left" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para a esquerda"
+          }
+        }
+      }
+    },
+    "Move right" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para a direita"
           }
         }
       }
@@ -673,6 +941,36 @@
         }
       }
     },
+    "Next face" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo rosto"
+          }
+        }
+      }
+    },
+    "Next photo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima foto"
+          }
+        }
+      }
+    },
+    "No face found. Drag the square over the person, or drag a corner to resize it." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum rosto encontrado. Arraste o quadrado sobre a pessoa ou arraste um canto para redimensionar."
+          }
+        }
+      }
+    },
     "No families yet. A family can also be a single person." : {
       "localizations" : {
         "pt-BR" : {
@@ -689,6 +987,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum grupo ainda"
+          }
+        }
+      }
+    },
+    "No photos yet. Add a photo and the app will cut out the face." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma foto ainda. Adicione uma foto e o app recorta o rosto."
           }
         }
       }
@@ -733,6 +1041,16 @@
         }
       }
     },
+    "Nothing from this photo was saved yet." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada desta foto foi salvo ainda."
+          }
+        }
+      }
+    },
     "Nothing was deleted: the database file is still on this phone." : {
       "localizations" : {
         "pt-BR" : {
@@ -749,6 +1067,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
           }
         }
       }
@@ -783,6 +1111,16 @@
         }
       }
     },
+    "PeopleFace cannot use the camera" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O PeopleFace não pode usar a câmera"
+          }
+        }
+      }
+    },
     "Photo %lld of %lld" : {
       "localizations" : {
         "en" : {
@@ -795,6 +1133,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Foto %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Photo saved for %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto salva para %@"
           }
         }
       }
@@ -829,6 +1177,46 @@
         }
       }
     },
+    "Previous face" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosto anterior"
+          }
+        }
+      }
+    },
+    "Recent photos" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos recentes"
+          }
+        }
+      }
+    },
+    "Recent photos cleared." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos recentes apagadas."
+          }
+        }
+      }
+    },
+    "Remove icon" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover ícone"
+          }
+        }
+      }
+    },
     "Replace" : {
       "localizations" : {
         "pt-BR" : {
@@ -839,12 +1227,72 @@
         }
       }
     },
+    "Reset zoom" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar zoom"
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar"
+          }
+        }
+      }
+    },
+    "Save face" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar rosto"
+          }
+        }
+      }
+    },
+    "Save icon" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar ícone"
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvo"
+          }
+        }
+      }
+    },
+    "Search name…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar nome…"
+          }
+        }
+      }
+    },
+    "Set icon" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definir ícone"
           }
         }
       }
@@ -899,6 +1347,26 @@
         }
       }
     },
+    "Square to cut out" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quadrado para recortar"
+          }
+        }
+      }
+    },
+    "Stay" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ficar"
+          }
+        }
+      }
+    },
     "Tag" : {
       "localizations" : {
         "pt-BR" : {
@@ -925,6 +1393,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etiquetas são rótulos curtos e coloridos que você pode colocar nas famílias deste grupo."
+          }
+        }
+      }
+    },
+    "Take photo" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tirar foto"
+          }
+        }
+      }
+    },
+    "Tap a face, drag the square or a corner, pinch to zoom." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque em um rosto, arraste o quadrado ou um canto, faça pinça para ampliar."
           }
         }
       }
@@ -959,12 +1447,32 @@
         }
       }
     },
+    "The faces you already saved are kept; the others from this photo will be lost." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os rostos já salvos são mantidos; os outros desta foto serão perdidos."
+          }
+        }
+      }
+    },
     "The file could not be imported. Check that it can be opened and that this phone has free space. Your data was not changed." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível importar o arquivo. Verifique se ele pode ser aberto e se este celular tem espaço livre. Seus dados não foram alterados."
+          }
+        }
+      }
+    },
+    "The last 10 photos you cut faces from are kept on this phone so you can open them again. They are not part of the database or its backup." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As últimas 10 fotos de onde você recortou rostos ficam guardadas neste celular para poder abri-las de novo. Elas não fazem parte do banco de dados nem do backup."
           }
         }
       }
@@ -1025,6 +1533,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este grupo foi compartilhado de uma versão mais nova do PeopleFace. Atualize o app para adicioná-lo."
+          }
+        }
+      }
+    },
+    "This photo of the person will be deleted." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta foto da pessoa será excluída."
           }
         }
       }
@@ -1115,12 +1633,32 @@
         }
       }
     },
+    "Use as thumbnail" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar como miniatura"
+          }
+        }
+      }
+    },
     "Where they are from (school, club…)" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "De onde são (escola, clube…)"
+          }
+        }
+      }
+    },
+    "Who is this?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem é?"
           }
         }
       }

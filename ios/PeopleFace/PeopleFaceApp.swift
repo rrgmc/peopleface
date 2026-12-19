@@ -7,6 +7,7 @@ struct PeopleFaceApp: App {
 
     init() {
         ReceivedGroup.removeAll()
+        TemporaryPictures.removeAll()
     }
 
     var body: some Scene {

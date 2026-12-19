@@ -6,11 +6,10 @@ import UIKit
 struct CropPicture: UIViewRepresentable {
     let content: CropPictureView.Content
     let session: CropSession
-    let texts: CropCanvasTexts
     @Binding var focus: CropFocus
 
     func makeUIView(context: Context) -> CropPictureView {
-        CropPictureView(texts: texts)
+        CropPictureView()
     }
 
     func updateUIView(_ view: CropPictureView, context: Context) {
@@ -58,7 +57,6 @@ final class CropPictureView: UIView {
     private static let faceColor = UIColor(red: 1, green: 0.835, blue: 0.31, alpha: 1)
     private static let doneColor = UIColor(red: 0.4, green: 0.733, blue: 0.416, alpha: 1)
 
-    private let texts: CropCanvasTexts
     private let imageLayer = CALayer()
     /// The four sides around the square. Light, so the photo does not look dark.
     private let shades = (0..<4).map { _ in CALayer() }
@@ -69,8 +67,7 @@ final class CropPictureView: UIView {
     private var faceElements: [CanvasElement] = []
     private lazy var squareElement = makeSquareElement()
 
-    init(texts: CropCanvasTexts) {
-        self.texts = texts
+    init() {
         super.init(frame: .zero)
         clipsToBounds = true
         isMultipleTouchEnabled = true
@@ -174,8 +171,8 @@ final class CropPictureView: UIView {
         }
         faceElements.removeLast(faceElements.count - content.faces.count)
         for (index, element) in faceElements.enumerated() {
-            element.accessibilityLabel = String(localized: texts.face(index + 1, content.faces.count))
-            element.accessibilityValue = content.doneFaces.contains(index) ? String(localized: texts.saved) : nil
+            element.accessibilityLabel = String(localized: "Face \(index + 1) of \(content.faces.count)")
+            element.accessibilityValue = content.doneFaces.contains(index) ? String(localized: "Saved") : nil
             element.accessibilityTraits = index == content.selectedFace ? [.button, .selected] : .button
             element.accessibilityFrameInContainerSpace = content.viewport.toView(content.faces[index])
         }
@@ -191,14 +188,15 @@ final class CropPictureView: UIView {
 
     private func makeSquareElement() -> CanvasElement {
         let element = CanvasElement(accessibilityContainer: self)
-        element.accessibilityLabel = String(localized: texts.square)
+        element.accessibilityLabel = String(localized: "Square to cut out")
         element.accessibilityTraits = .adjustable
         element.onAdjust = { [weak self] isLarger in self?.onScale(isLarger ? 1.1 : 1 / 1.1) }
-        let moves: [(LocalizedStringResource, Double, Double)] = [
-            (texts.moveLeft, -1, 0), (texts.moveRight, 1, 0), (texts.moveUp, 0, -1), (texts.moveDown, 0, 1),
+        let moves = [
+            (String(localized: "Move left"), -1.0, 0.0), (String(localized: "Move right"), 1, 0),
+            (String(localized: "Move up"), 0, -1), (String(localized: "Move down"), 0, 1),
         ]
         element.accessibilityCustomActions = moves.map { name, x, y in
-            UIAccessibilityCustomAction(name: String(localized: name)) { [weak self] _ in
+            UIAccessibilityCustomAction(name: name) { [weak self] _ in
                 guard let self, let size = content?.crop?.width else { return false }
                 onStep(.move(dx: x * size / 10, dy: y * size / 10))
                 return true

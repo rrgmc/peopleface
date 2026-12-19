@@ -41,13 +41,28 @@ struct PersonView: View {
 
     private func photos(_ content: PersonContent) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Photos (\(content.photos.count))")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
+            // One above the other when very large text leaves no room beside each other.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    photosTitle(content)
+                    Spacer()
+                    addPhotoMenu
+                }
+                VStack(alignment: .leading) {
+                    photosTitle(content)
+                    addPhotoMenu
+                }
+            }
+            if content.photos.isEmpty {
+                Text("No photos yet. Add a photo and the app will cut out the face.")
+                    .foregroundStyle(.secondary)
+            }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 8)], spacing: 8) {
                 ForEach(Array(content.photos.enumerated()), id: \.element.id) { index, photo in
                     let isThumbnail = photo.id == content.row.person.thumbnailPhotoId
-                    Button { navigation.sheet = .photo(photo) } label: {
+                    Button { 
+                        navigation.sheet = .photo(photo, personId: personId, isThumbnail: isThumbnail)
+                    } label: {
                         PhotoImage(database: database, photoId: photo.id, thumb: photo.thumb)
                             .clipShape(.rect(cornerRadius: 8))
                             .overlay { if isThumbnail { ThumbnailMark() } }
@@ -59,6 +74,17 @@ struct PersonView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func photosTitle(_ content: PersonContent) -> some View {
+        Text("Photos (\(content.photos.count))")
+            .font(.headline)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var addPhotoMenu: some View {
+        PhotoSourceMenu(use: .person(personId)) { Label("Add photo", systemImage: "camera") }
+            .buttonStyle(.bordered)
     }
 }
 
@@ -138,10 +164,16 @@ private struct ThumbnailMark: View {
     }
 }
 
-/// One photo, as large as the screen allows.
+/// One photo, as large as the screen allows, with what can be done with it.
 struct PhotoView: View {
     let database: AppDatabase
     let photo: PhotoThumb
+    let personId: Int64
+    /// Whether it is the picture of the person already.
+    let isThumbnail: Bool
+
+    @State private var isConfirmingDelete = false
+    @State private var hasFailed = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -154,9 +186,35 @@ struct PhotoView: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Close") { dismiss() }
                     }
+                    ToolbarItemGroup(placement: .bottomBar) {
+                        Button("Delete", systemImage: "trash") { isConfirmingDelete = true }
+                        Spacer()
+                        if !isThumbnail {
+                            Button("Use as thumbnail") {
+                                change { try await database.setThumbnail(personId: personId, photoId: photo.id) }
+                            }
+                        }
+                    }
                 }
         }
         .presentationDetents([.medium, .large])
+        .deleteConfirmation(
+            "Delete photo?", isPresented: $isConfirmingDelete, message: "This photo of the person will be deleted."
+        ) {
+            change { try await database.deletePhoto(photo.id) }
+        }
+        .saveFailureAlert(isPresented: $hasFailed)
+    }
+
+    private func change(_ change: @escaping () async throws -> Void) {
+        Task {
+            do {
+                try await change()
+                dismiss()
+            } catch {
+                hasFailed = true
+            }
+        }
     }
 }
 

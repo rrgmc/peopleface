@@ -2,7 +2,7 @@ import PeopleFaceCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings: for now, only the backup.
+/// Settings: the backup and the recent photos.
 struct SettingsView: View {
     let database: AppDatabase
     let navigation: Navigation
@@ -23,7 +23,10 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form { backupSection }
+            Form {
+                backupSection
+                RecentPhotosSection()
+            }
                 .navigationTitle("Settings")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

@@ -23,9 +23,11 @@ struct GroupListView: View {
                 // the screen must not go on with the old one.
                 .navigationDestination(for: Route.self) { screen($0).id($0) }
         }
-        .sheet(item: $navigation.sheet, onDismiss: navigation.showNextReceivedGroup) { sheet($0) }
+        .sheet(item: $navigation[isFullScreen: false], onDismiss: navigation.sheetClosed) { sheet($0) }
+        .fullScreenCover(item: $navigation[isFullScreen: true], onDismiss: navigation.sheetClosed) { sheet($0) }
         .environment(navigation)
         .saveFailureAlert(isPresented: $navigation.isShowingSaveFailure)
+        .cameraProblemAlert(isPresented: $navigation.isShowingCameraProblem)
         // Any file: apps that do not know the type of a group file may have saved it as something else.
         .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: [.peopleFaceGroup, .data]) { result in
             if case .success(let url) = result { navigation.receive(url) }
@@ -76,8 +78,12 @@ struct GroupListView: View {
             ChooseTagView(database: database, familyId: familyId)
         case .shareGroup(let group, let peopleCount):
             ShareGroupView(database: database, group: group, peopleCount: peopleCount)
-        case .photo(let photo):
-            PhotoView(database: database, photo: photo)
+        case .photo(let photo, let personId, let isThumbnail):
+            PhotoView(database: database, photo: photo, personId: personId, isThumbnail: isThumbnail)
+        case .photos(let source, let use):
+            PhotoPicker(source: source, use: use, navigation: navigation)
+        case .crop(let request):
+            CropView(database: database, request: request)
         }
     }
 

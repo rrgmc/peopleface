@@ -33,6 +33,9 @@ struct FamilyView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) { title(content) }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    if !content.members.isEmpty {
+                        PhotoSourceMenu(use: .family(familyId)) { Label("Faces from a photo", systemImage: "camera") }
+                    }
                     Button("Add people", systemImage: "person.badge.plus") {
                         let adults = content.members.count - children.count
                         navigation.sheet = .addPeople(.family(familyId, adults: adults))

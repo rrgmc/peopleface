@@ -41,6 +41,7 @@ struct GroupView: View {
         Menu("More options", systemImage: "ellipsis") {
             let peopleCount = content.individuals.count + content.families.map(\.members.count).reduce(0, +)
             if peopleCount > 0 {
+                PhotoSourceMenu(use: .group(groupId)) { Label("Faces from a photo", systemImage: "camera") }
                 Button("Share group", systemImage: "square.and.arrow.up") {
                     navigation.sheet = .shareGroup(content.group, peopleCount: peopleCount)
                 }
@@ -51,6 +52,16 @@ struct GroupView: View {
                 ForEach(FaceSize.allCases) { Text($0.label) }
             }
             .pickerStyle(.menu)
+            Section {
+                PhotoSourceMenu(use: .groupIcon(groupId)) {
+                    Label(content.group.icon == nil ? "Set icon" : "Change icon", systemImage: "photo")
+                }
+                if content.group.icon != nil {
+                    Button("Remove icon", systemImage: "xmark.circle") {
+                        Task { _ = await navigation.save { try await database.setGroupIcon(groupId, nil) } }
+                    }
+                }
+            }
             Section {
                 Button("Edit", systemImage: "pencil") { navigation.sheet = .editGroup(content.group) }
                 Button("Delete", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
