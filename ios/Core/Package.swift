@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "PeopleFaceCore",
     // macOS is here only to run the tests with `swift test`.
-    platforms: [.iOS(.v18), .macOS(.v15)],
+    platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "PeopleFaceCore", targets: ["PeopleFaceCore"]),
     ],
