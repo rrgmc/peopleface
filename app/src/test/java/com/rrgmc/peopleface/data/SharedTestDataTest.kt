@@ -1,6 +1,7 @@
 package com.rrgmc.peopleface.data
 
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
@@ -64,6 +65,38 @@ class SharedTestDataTest {
             assertEquals("version $version", expectedGroups(version), groups)
             assertEquals(versions.last(), container.database.openHelper.readableDatabase.version)
         }
+    }
+
+    /** ios/backup.db is written by the export code of the iOS app. */
+    @Test
+    fun backupFromIosIsImported(): Unit = runBlocking {
+        val backup = File(testData, "ios/backup.db")
+        assertEquals(versions.last(), openCopy(backup).use { it.version })
+        importAndCompare(backup)
+    }
+
+    /**
+     * Room trusts the identity hash of a database of the newest version. Without that hash it compares the
+     * tables themselves.
+     */
+    @Test
+    fun backupFromIosHasTheTablesRoomExpects(): Unit = runBlocking {
+        val withoutHash = folder.newFile()
+        openCopy(File(testData, "ios/backup.db"), withoutHash).use { it.execSQL("DROP TABLE room_master_table") }
+        importAndCompare(withoutHash)
+    }
+
+    /** Opens a copy, because opening a file could change it. */
+    private fun openCopy(file: File, copy: File = folder.newFile()): SQLiteDatabase {
+        file.copyTo(copy, overwrite = true)
+        return SQLiteDatabase.openDatabase(copy.path, null, SQLiteDatabase.OPEN_READWRITE)
+    }
+
+    private suspend fun importAndCompare(backup: File) {
+        container.backup.import(Uri.fromFile(backup.absoluteFile))
+        container = AppContainer(context) // the app restarts after an import
+        val groups = container.repository.observeGroups().first().map { storedGroup(it.group.id) }
+        assertEquals(expectedGroups(versions.last()), groups)
     }
 
     /** The groups described by db/vN.json; their photo numbers are those of the files in pictures/. */
