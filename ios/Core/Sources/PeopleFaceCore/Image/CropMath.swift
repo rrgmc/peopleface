@@ -81,13 +81,6 @@ public enum CropMath {
             centerX: crop.centerX, centerY: crop.centerY, size: half * 2,
             imageWidth: imageWidth, imageHeight: imageHeight)
     }
-
-    /// Sample size (power of two) so that the longest side of the decoded picture is about `maxSide` or more.
-    public static func sampleSize(width: Int, height: Int, maxSide: Int) -> Int {
-        var sample = 1
-        while max(width, height) / (sample * 2) >= maxSide { sample *= 2 }
-        return sample
-    }
 }
 
 extension Double {
