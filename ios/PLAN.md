@@ -8,7 +8,7 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: M0 is done. M1 to M4 are built, but their checks on real phones are still to be done. M5 is next.
+Status: M0 is done. M1 to M5 are built, but the checks of M1 to M4 on real phones are still to be done. M6 is next.
 
 ## Decisions
 
@@ -187,11 +187,15 @@ Still to be checked on a real iPhone:
 - the camera;
 - how smooth the canvas is with a large photo.
 
-### M5: search and quiz
+### M5: search and quiz (built)
 
 - Search over names, families, groups, tags and notes, leaving out placeholder names.
 - Quiz with multiple choice and flashcards, per group or over all groups.
-- Settings and About.
+- Settings with the database size, and About.
+
+Some things differ from Android to fit iOS: search is a field on the first screen, not a screen of its own; a symbol
+marks the right and the wrong answer besides the color; and About shows the licenses of GRDB and ZIPFoundation, as they
+require. Their texts are in `PeopleFace/About/`: when you update a library, copy its `LICENSE` file again.
 
 After this the app does everything the Android app does, except receive pictures from other apps.
 
