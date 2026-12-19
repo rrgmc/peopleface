@@ -8,8 +8,7 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: M0 is done. M1 is built, but opening a real Android backup on an iPhone is still to be checked.
-M2 is next.
+Status: M0 is done. M1 and M2 are built, but their checks on a real iPhone are still to be done. M3 is next.
 
 ## Decisions
 
@@ -34,6 +33,7 @@ Settled by what the app already is:
 ios/
   PeopleFace.xcodeproj    the app; synchronized folders, so adding a file does not edit the project
   PeopleFace/             SwiftUI screens, String Catalog, assets
+  Info.plist              the type of the group files; build settings give the rest
   Core/                   Swift package without UIKit or SwiftUI, tested with `swift test` on the Mac
     Sources/PeopleFaceCore/
       Data/               records, queries, migrations, backup
@@ -45,7 +45,7 @@ testdata/                 sample files both apps test against (see its README)
 ```
 
 Dependencies: GRDB, and [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) for the group file
-(iOS has no public zip reader), which M2 adds. Pin both to exact versions.
+(iOS has no public zip reader). Pin both to exact versions.
 
 The signing team goes in a gitignored `ios/Local.xcconfig`, never in the project file.
 
@@ -137,7 +137,7 @@ says so.
 Every database in `testdata/db/` opens with the content of its `.json` file, and a backup made by the iOS
 code passes an Android test. Still to be checked: a real Android backup opens on a real iPhone.
 
-### M2: browse, and receive a group
+### M2: browse, and receive a group (built, two checks left)
 
 - Groups, group, family and person screens, read-only, with tags, placeholder names and face sizes.
 - Open a `.peopleface` file: preview ("Club A, 32 people"), then add it as a new group. Declare the file
@@ -146,8 +146,12 @@ code passes an Android test. Still to be checked: a real Android backup opens on
 This comes before editing because it already makes the app useful at an event: an iPhone owner can
 receive a group from an Android phone.
 
-Done when `testdata/sample.peopleface` is added with the right content, and a group sent from Android through
-WhatsApp opens on a real iPhone.
+`testdata/sample.peopleface` is added with the right content, and hostile or broken files add nothing. In the
+simulator, the file opens from the Files app, with the app closed or running. Still to be checked on a real
+iPhone:
+
+- a group sent from an Android phone through WhatsApp opens in PeopleFace;
+- a group file opens from AirDrop and from Files.
 
 ### M3: edit, and send a group
 
@@ -211,7 +215,7 @@ The iOS commands and rules are in `CLAUDE.md`.
 
 | Risk | What to do |
 |---|---|
-| WhatsApp on iOS may not offer PeopleFace for a `.peopleface` file | Try it on a real iPhone at the start of M2; Add shared group and Files are the fallback |
+| WhatsApp on iOS may not offer PeopleFace for a `.peopleface` file | Try it on a real iPhone (a check left from M2); Add shared group and Files are the fallback |
 | The two apps drift apart in format | Shared `testdata/`, and CI for both apps when it or the schemas change |
 | Vision finds fewer or other faces than ML Kit in large group photos | Compare both on the same photos early in M4 |
 | Vision may not work in the simulator | Check face detection on a real iPhone |

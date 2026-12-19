@@ -8,6 +8,7 @@ enum Shared {
     static let repository = (1...5).reduce(URL(filePath: #filePath)) { url, _ in url.deletingLastPathComponent() }
     static let testData = repository.appending(path: "testdata")
     static let schemas = repository.appending(path: "app/schemas/com.rrgmc.peopleface.data.db.AppDatabase")
+    static let groupFile = testData.appending(path: "sample.peopleface")
     static let iosBackup = testData.appending(path: "ios/backup.db")
 
     /// Every version that has a schema file.
@@ -33,7 +34,8 @@ struct SharedGroups: Decodable {
     var groups: [SharedGroup]
 }
 
-/// A group as the JSON files describe it. Photo numbers are those of the files in `pictures/`.
+/// A group as the JSON files describe it. Core has a type of the same name, which the tests check against this one.
+/// Photo numbers are those of the files in `pictures/`.
 struct SharedGroup: Decodable, Equatable {
     struct Tag: Decodable, Equatable {
         var name: String
@@ -61,6 +63,8 @@ struct SharedGroup: Decodable, Equatable {
     var icon: Bool
     var tags: [Tag]
     var families: [Family]
+
+    var people: [Person] { families.flatMap(\.people) }
 }
 
 /// Everything in the database, read with the queries of the app. The pictures are compared byte by byte with the
@@ -102,7 +106,7 @@ func storedGroups(_ database: AppDatabase) throws -> [SharedGroup] {
     }
 }
 
-/// Adds the groups to a database. The app cannot do this itself yet.
+/// Adds the groups to a database, without the code of the app and always with the same times.
 func insert(_ groups: [SharedGroup], into database: AppDatabase) throws {
     let createdAt: Int64 = 1_700_000_000_000
     try database.queue.write { db in
@@ -192,6 +196,17 @@ extension DatabaseFileError {
         case .notPeopleFace: "notPeopleFace"
         case .newerVersion(let version): "newerVersion \(version)"
         case .damaged: "damaged"
+        case .failed: "failed"
+        }
+    }
+}
+
+extension GroupFileError {
+    /// A short name, to compare errors in tests.
+    var kind: String {
+        switch self {
+        case .notAGroup: "notAGroup"
+        case .newerVersion: "newerVersion"
         case .failed: "failed"
         }
     }

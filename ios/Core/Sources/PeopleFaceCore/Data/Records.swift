@@ -56,7 +56,7 @@ public struct FamilyRecord: Decodable, FetchableRecord, Identifiable, Equatable,
     }
 }
 
-public enum Role: String, Decodable, DatabaseValueConvertible, Sendable {
+public enum Role: String, Codable, DatabaseValueConvertible, Sendable {
     case adult = "ADULT"
     case child = "CHILD"
 }
