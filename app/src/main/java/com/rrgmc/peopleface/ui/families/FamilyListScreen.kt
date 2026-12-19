@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -73,6 +74,7 @@ import com.rrgmc.peopleface.ui.common.rememberDragReorderState
 import com.rrgmc.peopleface.ui.common.GroupIcon
 import com.rrgmc.peopleface.ui.common.NameNotesDialog
 import com.rrgmc.peopleface.ui.common.PhotoSourceMenu
+import com.rrgmc.peopleface.ui.common.ShareGroupDialog
 import com.rrgmc.peopleface.ui.common.TagChip
 import com.rrgmc.peopleface.ui.common.rememberPhotoSource
 import com.rrgmc.peopleface.ui.common.familyTitle
@@ -111,6 +113,7 @@ fun FamilyListScreen(
     var faceSize by remember { mutableStateOf(loadFaceSize(context)) }
     var editing by rememberSaveable { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
+    var sharing by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -170,6 +173,13 @@ fun FamilyListScreen(
                                 leadingIcon = { Icon(Icons.Default.Quiz, null) },
                                 onClick = { menu = false; onQuiz(groupId) },
                             )
+                            if (persons.isNotEmpty()) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.share_group)) },
+                                    leadingIcon = { Icon(Icons.Default.Share, null) },
+                                    onClick = { menu = false; sharing = true },
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.add_individuals)) },
                                 leadingIcon = { Icon(Icons.Default.PersonAdd, null) },
@@ -303,6 +313,9 @@ fun FamilyListScreen(
             onSave = { name, notes -> scope.launch { repo.updateGroup(g.copy(name = name.trim(), notes = notes.trim())) } },
             onDismiss = { editing = false },
         )
+    }
+    if (sharing && g != null) {
+        ShareGroupDialog(groupId, g.name, persons.size, onDismiss = { sharing = false })
     }
     if (deleting && g != null) {
         ConfirmDialog(

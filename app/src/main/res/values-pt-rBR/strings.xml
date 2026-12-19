@@ -161,6 +161,28 @@
     <string name="delete_tag_title">Excluir etiqueta?</string>
     <string name="delete_tag_text">A etiqueta \"%1$s\" será removida de todas as famílias que a têm.</string>
 
+    <!-- Sharing a group -->
+    <string name="share">Compartilhar</string>
+    <string name="share_group">Compartilhar grupo</string>
+    <plurals name="share_group_warning">
+        <item quantity="one">Isto envia o rosto e o nome de %d pessoa. Depois de enviada, uma cópia não pode ser recolhida.</item>
+        <item quantity="many">Isto envia os rostos e os nomes de %d pessoas. Depois de enviada, uma cópia não pode ser recolhida.</item>
+        <item quantity="other">Isto envia os rostos e os nomes de %d pessoas. Depois de enviada, uma cópia não pode ser recolhida.</item>
+    </plurals>
+    <string name="share_as_group">Grupo para o PeopleFace</string>
+    <string name="share_as_group_hint">Quem tem o app pode adicionar o grupo a ele.</string>
+    <string name="share_as_pdf">PDF com rostos e nomes</string>
+    <string name="share_as_pdf_hint">Abre em qualquer celular ou computador e pode ser impresso.</string>
+    <string name="share_include_notes">Incluir minhas anotações</string>
+    <string name="share_group_failed">Não foi possível compartilhar este grupo.</string>
+    <string name="add_shared_group">Adicionar grupo compartilhado</string>
+    <string name="add_shared_group_text">Ele será adicionado como um novo grupo. Seus outros grupos ficam como estão.</string>
+    <string name="add_shared_group_exists">Você já tem um grupo com este nome. Isto adiciona um segundo.</string>
+    <string name="add_shared_group_confirm">Adicionar grupo</string>
+    <string name="shared_group_invalid">Este arquivo não é um grupo do PeopleFace ou está danificado. Para restaurar um backup, use Configurações → Importar banco de dados.</string>
+    <string name="shared_group_newer">Este grupo foi compartilhado de uma versão mais nova do PeopleFace. Atualize o app para adicioná-lo.</string>
+    <string name="shared_group_failed">Não foi possível abrir este arquivo.</string>
+
     <!-- About -->
     <string name="about">Sobre</string>
     <string name="about_version">Versão %1$s</string>

@@ -12,6 +12,7 @@ class AppContainer(private val context: Context) {
         @Synchronized get() = db ?: AppDatabase.create(context).also { db = it }
 
     val repository by lazy { Repository(database) }
+    val sharing by lazy { GroupSharing(context, database, repository) }
     val backup by lazy { BackupManager(context, this) }
     val faceDetector by lazy { FaceDetector() }
 

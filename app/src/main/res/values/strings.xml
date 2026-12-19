@@ -159,6 +159,27 @@
     <string name="delete_tag_title">Delete tag?</string>
     <string name="delete_tag_text">The tag \"%1$s\" will be removed from all families that have it.</string>
 
+    <!-- Sharing a group -->
+    <string name="share">Share</string>
+    <string name="share_group">Share group</string>
+    <plurals name="share_group_warning">
+        <item quantity="one">This sends the face and name of %d person. You can\'t take back a copy once it is sent.</item>
+        <item quantity="other">This sends the faces and names of %d people. You can\'t take back a copy once it is sent.</item>
+    </plurals>
+    <string name="share_as_group">Group for PeopleFace</string>
+    <string name="share_as_group_hint">People with the app can add the group to it.</string>
+    <string name="share_as_pdf">PDF with faces and names</string>
+    <string name="share_as_pdf_hint">Opens on any phone or computer, and can be printed.</string>
+    <string name="share_include_notes">Include my notes</string>
+    <string name="share_group_failed">Could not share this group.</string>
+    <string name="add_shared_group">Add shared group</string>
+    <string name="add_shared_group_text">It will be added as a new group. Your other groups stay as they are.</string>
+    <string name="add_shared_group_exists">You already have a group with this name. This adds a second one.</string>
+    <string name="add_shared_group_confirm">Add group</string>
+    <string name="shared_group_invalid">This file is not a PeopleFace group, or it is damaged. To restore a backup, use Settings → Import database.</string>
+    <string name="shared_group_newer">This group was shared from a newer version of PeopleFace. Update the app to add it.</string>
+    <string name="shared_group_failed">Could not open this file.</string>
+
     <!-- About -->
     <string name="about">About</string>
     <string name="about_version">Version %1$s</string>

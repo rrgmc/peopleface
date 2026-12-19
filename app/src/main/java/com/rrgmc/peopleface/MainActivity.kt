@@ -23,8 +23,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.rrgmc.peopleface.data.AppContainer
+import com.rrgmc.peopleface.data.InvalidGroupFileException
 import com.rrgmc.peopleface.ui.about.AboutScreen
 import com.rrgmc.peopleface.ui.addpeople.AddPeopleScreen
+import com.rrgmc.peopleface.ui.common.AddGroupDialog
 import com.rrgmc.peopleface.ui.common.ChooseGroupDialog
 import com.rrgmc.peopleface.ui.common.MAX_PICKED_PHOTOS
 import com.rrgmc.peopleface.ui.common.copyToCache
@@ -39,6 +41,7 @@ import com.rrgmc.peopleface.ui.search.SearchScreen
 import com.rrgmc.peopleface.ui.settings.SettingsScreen
 import com.rrgmc.peopleface.ui.tags.TagListScreen
 import com.rrgmc.peopleface.ui.theme.PeopleFaceTheme
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -46,6 +49,9 @@ import kotlinx.coroutines.withContext
 class MainActivity : ComponentActivity() {
     /** Pictures shared from another app (copied like [copyToCache] does), waiting for a group to be chosen. */
     private var sharedFiles by mutableStateOf<List<String>>(emptyList())
+
+    /** A group file opened from another app or picked here (see GroupSharing.receive), waiting to be added. */
+    private var receivedGroup by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -58,9 +64,18 @@ class MainActivity : ComponentActivity() {
             receiveShared(intent)
         } else {
             sharedFiles = savedInstanceState.getStringArrayList(KEY_SHARED_FILES).orEmpty()
+            receivedGroup = savedInstanceState.getString(KEY_RECEIVED_GROUP)
         }
         setContent {
-            PeopleFaceTheme { AppNavigation(sharedFiles, onSharedHandled = { sharedFiles = emptyList() }) }
+            PeopleFaceTheme {
+                AppNavigation(
+                    sharedFiles = sharedFiles,
+                    onSharedHandled = { sharedFiles = emptyList() },
+                    receivedGroup = receivedGroup,
+                    onReceiveGroup = ::receiveGroup,
+                    onReceivedGroupHandled = { receivedGroup = null },
+                )
+            }
         }
     }
 
@@ -74,10 +89,24 @@ class MainActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putStringArrayList(KEY_SHARED_FILES, ArrayList(sharedFiles))
+        outState.putString(KEY_RECEIVED_GROUP, receivedGroup)
     }
 
-    /** Copies images sent with "Share" (e.g. from Google Drive or Dropbox) while their read permission lasts. */
+    /**
+     * Takes a group file opened or shared from another app (e.g. WhatsApp), or copies images sent with "Share"
+     * (e.g. from Google Drive or Dropbox) while their read permission lasts.
+     */
     private fun receiveShared(intent: Intent) {
+        // Reopened from the recent apps list: this is the old intent again, already handled.
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        if (intent.action == Intent.ACTION_VIEW) {
+            intent.data?.let(::receiveGroup)
+            return
+        }
+        if (intent.action == Intent.ACTION_SEND && intent.type?.startsWith("image/") != true) {
+            IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)?.let(::receiveGroup)
+            return
+        }
         val uris = when (intent.action) {
             Intent.ACTION_SEND ->
                 listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
@@ -104,8 +133,24 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun receiveGroup(uri: Uri) {
+        lifecycleScope.launch {
+            try {
+                receivedGroup = (application as PeopleFaceApp).container.sharing.receive(uri)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("PeopleFace", "Cannot read the group file $uri", e)
+                val message =
+                    if (e is InvalidGroupFileException) R.string.shared_group_invalid else R.string.shared_group_failed
+                Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     private companion object {
         const val KEY_SHARED_FILES = "sharedFiles"
+        const val KEY_RECEIVED_GROUP = "receivedGroup"
     }
 }
 
@@ -139,9 +184,18 @@ object Routes {
             "&iconGroupId=$iconGroupId"
 }
 
-/** [sharedFiles]: pictures shared from another app; a group is asked for, then their faces are cropped. */
+/**
+ * [sharedFiles]: pictures shared from another app; a group is asked for, then their faces are cropped.
+ * [receivedGroup]: a group file from someone else; it is shown and added if the user agrees.
+ */
 @Composable
-private fun AppNavigation(sharedFiles: List<String>, onSharedHandled: () -> Unit) {
+private fun AppNavigation(
+    sharedFiles: List<String>,
+    onSharedHandled: () -> Unit,
+    receivedGroup: String?,
+    onReceiveGroup: (Uri) -> Unit,
+    onReceivedGroupHandled: () -> Unit,
+) {
     val nav = rememberNavController()
     val back: () -> Unit = { nav.popBackStack() }
     val context = LocalContext.current
@@ -159,6 +213,22 @@ private fun AppNavigation(sharedFiles: List<String>, onSharedHandled: () -> Unit
         )
     }
 
+    if (receivedGroup != null) {
+        val file = appContainer().sharing.receivedFile(receivedGroup)
+        AddGroupDialog(
+            file = file,
+            onAdded = { groupId ->
+                file.delete()
+                onReceivedGroupHandled()
+                nav.navigate(Routes.group(groupId))
+            },
+            onDismiss = {
+                file.delete()
+                onReceivedGroupHandled()
+            },
+        )
+    }
+
     NavHost(navController = nav, startDestination = Routes.GROUPS) {
         composable(Routes.GROUPS) {
             GroupListScreen(
@@ -166,6 +236,7 @@ private fun AppNavigation(sharedFiles: List<String>, onSharedHandled: () -> Unit
                 onSearch = { nav.navigate(Routes.SEARCH) },
                 onQuiz = { nav.navigate(Routes.quiz()) },
                 onSettings = { nav.navigate(Routes.SETTINGS) },
+                onAddSharedGroup = onReceiveGroup,
             )
         }
         composable("group/{id}", listOf(navArgument("id") { type = NavType.LongType })) {
