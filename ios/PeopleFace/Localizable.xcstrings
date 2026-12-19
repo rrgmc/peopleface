@@ -133,6 +133,16 @@
         }
       }
     },
+    "About" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre"
+          }
+        }
+      }
+    },
     "Add group" : {
       "localizations" : {
         "pt-BR" : {
@@ -229,6 +239,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backup"
+          }
+        }
+      }
+    },
+    "By %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por %@"
           }
         }
       }
@@ -369,6 +389,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Banco de dados restaurado"
+          }
+        }
+      }
+    },
+    "Database size: %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho do banco: %@"
           }
         }
       }
@@ -853,6 +883,26 @@
         }
       }
     },
+    "Open source libraries" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotecas de código aberto"
+          }
+        }
+      }
+    },
+    "Open source, MIT license" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código aberto, licença MIT"
+          }
+        }
+      }
+    },
     "Opens on any phone or computer, and can be printed." : {
       "localizations" : {
         "pt-BR" : {
@@ -935,6 +985,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quiz"
+          }
+        }
+      }
+    },
+    "Remember the names of the people you meet: groups, families, face photos and a quiz." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembre o nome das pessoas que você conhece: grupos, famílias, fotos dos rostos e um quiz."
           }
         }
       }
@@ -1025,6 +1085,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pequeno"
+          }
+        }
+      }
+    },
+    "Source code" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código-fonte"
           }
         }
       }
@@ -1241,6 +1311,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Família sem nome"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %@"
           }
         }
       }

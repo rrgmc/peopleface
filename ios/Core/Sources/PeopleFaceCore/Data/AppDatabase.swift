@@ -75,6 +75,12 @@ public final class AppDatabase: Sendable {
         try await queue.read { try Queries.photoImage($0, id: id) }
     }
 
+    /// The size of the file in bytes, as it is now.
+    public var fileSize: Int64? {
+        let attributes = try? FileManager.default.attributesOfItem(atPath: queue.path)
+        return (attributes?[.size] as? NSNumber)?.int64Value
+    }
+
     /// Only the newest value matters to a screen, so older ones that were not read yet are dropped.
     func observe<Value: Sendable & Equatable>(
         _ fetch: @escaping @Sendable (Database) throws -> Value

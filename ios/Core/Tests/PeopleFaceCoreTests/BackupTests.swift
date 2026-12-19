@@ -29,6 +29,14 @@ struct BackupTests {
         #expect(names.subtracting(["peopleface.db", "peopleface.db-journal"]) == [], sourceLocation: sourceLocation)
     }
 
+    @Test func fileSizeIsThatOfTheFileNow() async throws {
+        let before = try #require(database.fileSize)
+        try await database.importBackup(from: Shared.database(version: 6))
+        let file = try Data(contentsOf: folder.file("app/peopleface.db"))
+        #expect(database.fileSize == Int64(file.count))
+        #expect(file.count > before)
+    }
+
     // MARK: Import
 
     @Test(arguments: Shared.versions)

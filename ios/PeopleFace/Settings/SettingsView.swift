@@ -2,7 +2,7 @@ import PeopleFaceCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings: for now, only the backup.
+/// Settings: the backup, and the way to About.
 struct SettingsView: View {
     let database: AppDatabase
     let navigation: Navigation
@@ -23,7 +23,12 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form { backupSection }
+            Form {
+                backupSection
+                Section {
+                    NavigationLink { AboutView() } label: { Label("About", systemImage: "info.circle") }
+                }
+            }
                 .navigationTitle("Settings")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -96,6 +101,9 @@ struct SettingsView: View {
                     Everything, including photos, is stored in a single database file. Export it to keep a copy \
                     (Files, computer…) and import it to restore on this or another phone.
                     """)
+                if let size = database.fileSize {
+                    Text("Database size: \(size.formatted(.byteCount(style: .file)))")
+                }
                 if isExportDone {
                     Label("Database exported.", systemImage: "checkmark.circle")
                 }
