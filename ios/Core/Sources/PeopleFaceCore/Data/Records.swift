@@ -5,7 +5,7 @@ import GRDB
 // which throws when a value has the wrong type, where GRDB's `row["column"]` would crash.
 
 /// Where people are from: a school, a club, and so on.
-public struct GroupRecord: Decodable, FetchableRecord, Identifiable, Equatable, Sendable {
+public struct GroupRecord: Decodable, FetchableRecord, Identifiable, Hashable, Sendable {
     public var id: Int64
     public var name: String
     public var notes: String
@@ -35,7 +35,7 @@ public struct TagRecord: Decodable, FetchableRecord, Identifiable, Equatable, Se
     }
 }
 
-public struct FamilyRecord: Decodable, FetchableRecord, Identifiable, Equatable, Sendable {
+public struct FamilyRecord: Decodable, FetchableRecord, Identifiable, Hashable, Sendable {
     public var id: Int64
     public var groupId: Int64
     /// Optional, such as "Silva". When it is blank, the names of the members are shown instead.
@@ -61,7 +61,7 @@ public enum Role: String, Codable, DatabaseValueConvertible, Sendable {
     case child = "CHILD"
 }
 
-public struct PersonRecord: Decodable, FetchableRecord, Identifiable, Equatable, Sendable {
+public struct PersonRecord: Decodable, FetchableRecord, Identifiable, Hashable, Sendable {
     public var id: Int64
     public var familyId: Int64
     public var name: String
@@ -157,7 +157,7 @@ public struct PersonRow: Decodable, FetchableRecord, Identifiable, Equatable, Se
 }
 
 /// The thumbnail of one photo.
-public struct PhotoThumb: Decodable, FetchableRecord, Identifiable, Equatable, Sendable {
+public struct PhotoThumb: Decodable, FetchableRecord, Identifiable, Hashable, Sendable {
     public var id: Int64
     public var thumb: Data
 }

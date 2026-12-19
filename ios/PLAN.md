@@ -8,7 +8,7 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: M0 is done. M1 and M2 are built, but their checks on a real iPhone are still to be done. M3 is next.
+Status: M0 is done. M1, M2 and M3 are built, but their checks on real phones are still to be done. M4 is next.
 
 ## Decisions
 
@@ -41,7 +41,7 @@ ios/
       Image/              crop maths, decoding, JPEG output, face detection
   build.sh                tests Core, then builds the app for the simulator without signing
 testdata/                 sample files both apps test against (see its README)
-  ios/backup.db           a backup made by the iOS code, which an Android test imports
+  ios/                    a backup and a group file made by the iOS code, which Android tests read
 ```
 
 Dependencies: GRDB, and [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) for the group file
@@ -153,14 +153,19 @@ iPhone:
 - a group sent from an Android phone through WhatsApp opens in PeopleFace;
 - a group file opens from AirDrop and from Files.
 
-### M3: edit, and send a group
+### M3: edit, and send a group (built, one check left)
 
 - Add, edit and delete groups, families, people and tags; add several people at once; drag families
   into order; one-person families together under Individuals.
 - Share group: the group file and the PDF of faces and names, with the same choices and reminder as
-  Android. The PDF places faces as `SheetLayout.kt` does (port `SheetLayoutTest` too) and never has notes.
+  Android. The PDF places faces as `SheetLayout.kt` does and never has notes.
 
-Done when a group written by iOS passes an Android test and opens on a real Android phone.
+Two things differ from Android to fit iOS: the children of a family are dragged into order too, without
+arrow buttons, and tags open in a sheet. Group icons and the thumbnail of a person are changed in M4, with
+the other photo actions; Core has the functions for them.
+
+`testdata/ios/group.peopleface` is a group written by the iOS code, and an Android test adds it. Still to be
+checked: a group sent from a real iPhone opens on a real Android phone.
 
 ### M4: photos and cropping
 

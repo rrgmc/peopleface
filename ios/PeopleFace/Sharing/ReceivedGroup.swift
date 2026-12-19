@@ -11,7 +11,7 @@ extension UTType {
 /// deleted with this object. A view must not delete it: when one sheet follows another, the old view can already
 /// have the new group when it disappears.
 @MainActor
-final class ReceivedGroup: Identifiable {
+final class ReceivedGroup: Identifiable, Hashable {
     let id = UUID()
     private let copy: Task<Result<URL, GroupFileError>, Never>
 
@@ -35,6 +35,10 @@ final class ReceivedGroup: Identifiable {
     func url() async throws(GroupFileError) -> URL {
         try await copy.value.get()
     }
+
+    nonisolated static func == (a: ReceivedGroup, b: ReceivedGroup) -> Bool { a === b }
+
+    nonisolated func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
     deinit {
         Task { [copy] in

@@ -50,6 +50,13 @@ class SharedTestDataTest {
         assertEquals(expectedGroups(versions.last()).first(), storedGroup(id))
     }
 
+    /** ios/group.peopleface is written by the sharing code of the iOS app. */
+    @Test
+    fun groupFileFromIosIsAdded(): Unit = runBlocking {
+        val id = container.sharing.addGroup(File(testData, "ios/group.peopleface"))
+        assertEquals(expectedGroups(versions.last()).first(), storedGroup(id))
+    }
+
     @Test
     fun everyDatabaseVersionHasASample() {
         val samples = File(testData, "db").list().orEmpty().filter { it.endsWith(".db") }

@@ -98,7 +98,7 @@ struct ReceivedGroupView: View {
             "This file is not a PeopleFace group, or it is damaged. To restore a backup, use Settings → Import database."
         case .newerVersion:
             "This group was shared from a newer version of PeopleFace. Update the app to add it."
-        case .failed:
+        case .failed, .cannotBeSent:
             "Could not open this file."
         }
     }

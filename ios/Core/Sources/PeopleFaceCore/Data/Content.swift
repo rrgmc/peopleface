@@ -66,4 +66,20 @@ public struct PersonContent: Equatable, Sendable {
 extension String {
     /// Whether there is nothing to read in it.
     public var isBlank: Bool { allSatisfy(\.isWhitespace) }
+
+    /// The text without blanks at its start and end.
+    var trimmed: String {
+        guard let first = firstIndex(where: { !$0.isWhitespace }), let last = lastIndex(where: { !$0.isWhitespace })
+        else { return "" }
+        return String(self[first...last])
+    }
+
+    /// The start of the text, no longer than `count` UTF-16 units. No character is cut in half.
+    func prefix(utf16Count count: Int) -> String {
+        var units = 0
+        return String(prefix {
+            units += $0.utf16.count
+            return units <= count
+        })
+    }
 }

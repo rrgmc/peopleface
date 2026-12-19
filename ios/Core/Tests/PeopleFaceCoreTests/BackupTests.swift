@@ -199,7 +199,7 @@ struct BackupTests {
 
     /// `testdata/ios/backup.db` is what this app writes, and an Android test imports it. To write it again:
     ///
-    ///     PEOPLEFACE_WRITE_SAMPLE=1 swift test --filter sampleForAndroidIsWhatThisAppWrites
+    ///     PEOPLEFACE_WRITE_SAMPLE=1 swift test --filter ForAndroidIsWhatThisAppWrites
     @Test func sampleForAndroidIsWhatThisAppWrites() async throws {
         let expected = try Shared.expectedGroups(version: Schema.version)
         let new = try await AppDatabase.open(at: folder.file("new.db"))

@@ -1,6 +1,36 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "\"%@\" and all its families, people and photos will be deleted." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"%@\" e todas as suas famílias, pessoas e fotos serão excluídas."
+          }
+        }
+      }
+    },
+    "\"%@\" and all its people and photos will be deleted." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"%@\" e todas as suas pessoas e fotos serão excluídas."
+          }
+        }
+      }
+    },
+    "%@ and all their photos will be deleted." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ e todas as suas fotos serão excluídas."
+          }
+        }
+      }
+    },
     "%lld families" : {
       "localizations" : {
         "en" : {
@@ -103,12 +133,42 @@
         }
       }
     },
+    "Add individuals" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar pessoas avulsas"
+          }
+        }
+      }
+    },
+    "Add people" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar pessoas"
+          }
+        }
+      }
+    },
     "Add shared group" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar grupo compartilhado"
+          }
+        }
+      }
+    },
+    "Add the people of this family: adults and children." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione as pessoas desta família: adultos e crianças."
           }
         }
       }
@@ -183,6 +243,16 @@
         }
       }
     },
+    "Color" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cor"
+          }
+        }
+      }
+    },
     "Could not add the group" : {
       "localizations" : {
         "pt-BR" : {
@@ -223,6 +293,36 @@
         }
       }
     },
+    "Could not save your changes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível salvar suas alterações"
+          }
+        }
+      }
+    },
+    "Could not share this group." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível compartilhar este grupo."
+          }
+        }
+      }
+    },
+    "Create a group for each place you meet people: your kid's school, a club, work…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie um grupo para cada lugar onde você conhece pessoas: a escola do seu filho, um clube, o trabalho…"
+          }
+        }
+      }
+    },
     "Database exported." : {
       "localizations" : {
         "pt-BR" : {
@@ -239,6 +339,116 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Banco de dados restaurado"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir"
+          }
+        }
+      }
+    },
+    "Delete family?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir família?"
+          }
+        }
+      }
+    },
+    "Delete group?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir grupo?"
+          }
+        }
+      }
+    },
+    "Delete person?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir pessoa?"
+          }
+        }
+      }
+    },
+    "Delete tag?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir etiqueta?"
+          }
+        }
+      }
+    },
+    "Each name is added to this group as a person on their own. Empty rows are ignored." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada nome é adicionado a este grupo como uma pessoa avulsa. Linhas vazias são ignoradas."
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar"
+          }
+        }
+      }
+    },
+    "Edit family" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar família"
+          }
+        }
+      }
+    },
+    "Edit group" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar grupo"
+          }
+        }
+      }
+    },
+    "Edit person" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar pessoa"
+          }
+        }
+      }
+    },
+    "Edit tag" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar etiqueta"
           }
         }
       }
@@ -293,12 +503,32 @@
         }
       }
     },
-    "Groups are the places where you meet people: your kid's school, a club, work…" : {
+    "Family name (optional)" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grupos são os lugares onde você conhece pessoas: a escola do seu filho, um clube, o trabalho…"
+            "value" : "Nome da família (opcional)"
+          }
+        }
+      }
+    },
+    "Fill in the names you know; tap ? to keep a name like \"Dad\" as a placeholder until you learn the real one. Empty rows are ignored." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preencha os nomes que você sabe; toque em ? para usar um nome como \"Pai\" como provisório até descobrir o real. Linhas vazias são ignoradas."
+          }
+        }
+      }
+    },
+    "Group for PeopleFace" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupo para o PeopleFace"
           }
         }
       }
@@ -319,6 +549,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falha ao importar"
+          }
+        }
+      }
+    },
+    "Include my notes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluir minhas anotações"
           }
         }
       }
@@ -353,12 +593,82 @@
         }
       }
     },
+    "Manage tags" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerenciar etiquetas"
+          }
+        }
+      }
+    },
     "More options" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mais opções"
+          }
+        }
+      }
+    },
+    "Move down" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para baixo"
+          }
+        }
+      }
+    },
+    "Move up" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para cima"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        }
+      }
+    },
+    "New family" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova família"
+          }
+        }
+      }
+    },
+    "New group" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo grupo"
+          }
+        }
+      }
+    },
+    "New tag" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova etiqueta"
           }
         }
       }
@@ -383,12 +693,42 @@
         }
       }
     },
+    "No tag" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem etiqueta"
+          }
+        }
+      }
+    },
+    "No tags yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma etiqueta ainda"
+          }
+        }
+      }
+    },
     "Normal" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Normal"
+          }
+        }
+      }
+    },
+    "Notes" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anotações"
           }
         }
       }
@@ -409,6 +749,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Opens on any phone or computer, and can be printed." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre em qualquer celular ou computador e pode ser impresso."
+          }
+        }
+      }
+    },
+    "PDF with faces and names" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF com rostos e nomes"
+          }
+        }
+      }
+    },
+    "People with the app can add the group to it." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem tem o app pode adicionar o grupo a ele."
           }
         }
       }
@@ -449,12 +819,32 @@
         }
       }
     },
+    "Placeholder name (real name unknown)" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome provisório (nome real desconhecido)"
+          }
+        }
+      }
+    },
     "Replace" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Substituir"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar"
           }
         }
       }
@@ -469,12 +859,72 @@
         }
       }
     },
+    "Share" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar"
+          }
+        }
+      }
+    },
+    "Share group" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar grupo"
+          }
+        }
+      }
+    },
+    "Short name" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome curto"
+          }
+        }
+      }
+    },
     "Small" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pequeno"
+          }
+        }
+      }
+    },
+    "Tag" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etiqueta"
+          }
+        }
+      }
+    },
+    "Tags" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etiquetas"
+          }
+        }
+      }
+    },
+    "Tags are short colored labels you can put on the families of this group." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etiquetas são rótulos curtos e coloridos que você pode colocar nas famílias deste grupo."
           }
         }
       }
@@ -515,6 +965,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível importar o arquivo. Verifique se ele pode ser aberto e se este celular tem espaço livre. Seus dados não foram alterados."
+          }
+        }
+      }
+    },
+    "The tag \"%@\" will be removed from all families that have it." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A etiqueta \"%@\" será removida de todas as famílias que a têm."
           }
         }
       }
@@ -569,6 +1029,52 @@
         }
       }
     },
+    "This sends the faces and names of %lld people. You can't take back a copy once it is sent." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This sends the face and name of %lld person. You can't take back a copy once it is sent."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This sends the faces and names of %lld people. You can't take back a copy once it is sent."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Isto envia os rostos e os nomes de %lld pessoas. Depois de enviada, uma cópia não pode ser recolhida."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Isto envia o rosto e o nome de %lld pessoa. Depois de enviada, uma cópia não pode ser recolhida."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Isto envia os rostos e os nomes de %lld pessoas. Depois de enviada, uma cópia não pode ser recolhida."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Thumbnail" : {
       "localizations" : {
         "pt-BR" : {
@@ -605,6 +1111,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Família sem nome"
+          }
+        }
+      }
+    },
+    "Where they are from (school, club…)" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De onde são (escola, clube…)"
           }
         }
       }
