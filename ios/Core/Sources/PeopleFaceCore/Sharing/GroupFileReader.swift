@@ -76,7 +76,6 @@ private final class ZipContents {
     private let entries: [String: Entry]
     private var unpackedBytes = 0
 
-    private static let bufferSize = 16 * 1024
     /// A group file has at most two entries for each photo, and two more. Others are ignored, up to a point.
     private static let maxEntries = 4 * GroupFile.maxPhotos
     /// Pictures hardly shrink in a zip. Content far larger than the file is there to fill the phone.
@@ -101,14 +100,13 @@ private final class ZipContents {
 
     /// The limits are on the bytes that really come out, because the sizes written in the zip can be wrong.
     func read(_ name: String, maxBytes: Int) throws -> Data {
-        guard let entry = entries[name], entry.uncompressedSize <= maxBytes else { throw GroupFileError.notAGroup }
+        // No more than the compressed size is read. Compressed content is never much larger than the content itself.
+        guard let entry = entries[name], entry.uncompressedSize <= maxBytes, entry.compressedSize <= 2 * maxBytes
+        else { throw GroupFileError.notAGroup }
         var data = Data()
-        // Each step uses up a buffer of input or fills one of output. Damaged data can make steps without end.
-        var stepsLeft = 2 * (maxBytes / Self.bufferSize + 4)
         do {
-            let checksum = try archive.extract(entry, bufferSize: Self.bufferSize) { chunk in
-                stepsLeft -= 1
-                guard stepsLeft > 0, data.count + chunk.count <= maxBytes else { throw GroupFileError.notAGroup }
+            let checksum = try archive.extract(entry) { chunk in
+                guard data.count + chunk.count <= maxBytes else { throw GroupFileError.notAGroup }
                 data.append(chunk)
             }
             guard checksum == entry.checksum else { throw GroupFileError.notAGroup }

@@ -273,7 +273,7 @@ struct GroupFileTests {
         }
     }
 
-    /// Compressed data that stops too early must not be waited for.
+    /// The zip says that the compressed data is shorter than it is.
     @Test func dataThatEndsTooEarlyIsRefused() async throws {
         var file = try File()
         var noise = SystemRandomNumberGenerator()
