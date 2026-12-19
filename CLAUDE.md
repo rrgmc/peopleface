@@ -46,7 +46,9 @@ releases, changelog). This file holds only what is specific to this repository.
 - Group files (`data/GroupFile.kt`) travel between app versions: new fields must be optional when read;
   raise `FORMAT_VERSION` only if older apps would misread the file.
 - Both apps: change the database version or the group file format in the Android and the iOS app in the
-  same pull request.
+  same pull request. A new database version also needs `Schema.swift` and `Migrations.swift` in
+  `ios/Core/Sources/PeopleFaceCore/Data/`, and a rewritten `testdata/ios/backup.db` (see
+  `testdata/README.md`).
 - iOS project: edit `PeopleFace.xcodeproj` directly or in Xcode; nothing generates it. Keep its format
   readable by the default Xcode of the CI runner (`macos-26`). Never commit a signing team: if Xcode
   writes `DEVELOPMENT_TEAM` into the project, remove it.

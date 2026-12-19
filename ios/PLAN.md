@@ -8,7 +8,8 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: M0 is done. No iOS code exists yet; M1 is next and needs a Mac.
+Status: M0 is done. M1 is built, but opening a real Android backup on an iPhone is still to be checked.
+M2 is next.
 
 ## Decisions
 
@@ -40,10 +41,11 @@ ios/
       Image/              crop maths, decoding, JPEG output, face detection
   build.sh                tests Core, then builds the app for the simulator without signing
 testdata/                 sample files both apps test against (see its README)
+  ios/backup.db           a backup made by the iOS code, which an Android test imports
 ```
 
 Dependencies: GRDB, and [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) for the group file
-(iOS has no public zip reader). Pin both to exact versions.
+(iOS has no public zip reader), which M2 adds. Pin both to exact versions.
 
 The signing team goes in a gitignored `ios/Local.xcconfig`, never in the project file.
 
@@ -94,8 +96,9 @@ saying that a group with this name exists.
 - Times are milliseconds since 1970. `role` is `ADULT` or `CHILD`. `color` is signed ARGB. Write `''`
   to the unused `role_label`.
 - Import checks what `BackupManager.kt` checks (SQLite header, the four tables, version not newer than
-  known), on a copy, before replacing anything. Then migrate, reopen and go back to the first screen;
-  unlike Android, no restart is needed.
+  known), on a copy, before replacing anything. It checks and migrates that copy, then replaces all rows
+  in one transaction. The connection stays open, so the screens update by themselves and, unlike
+  Android, no restart is needed.
 
 **From then on, every database version changes both apps in the same pull request**, as must every
 group file format change. Until iOS supports the new version, backups from Android will not open there.
@@ -126,13 +129,13 @@ says so.
 `testdata/` holds a group file, a backup of every database version, and what an app must show for each.
 `SharedTestDataTest` reads them on Android, and fails when a database version has no sample.
 
-### M1: project, database and backup
+### M1: project, database and backup (built, one check left)
 
 - The project, the Core package, `build.sh`, and the CI job (see below).
 - Schema, migrations, queries, backup export and import, and a plain list of groups.
 
-Done when every database in `testdata/db/` opens with the content of its `.json` file, a backup made on iOS
-passes an Android test, and a real Android backup opens on the iPhone.
+Every database in `testdata/db/` opens with the content of its `.json` file, and a backup made by the iOS
+code passes an Android test. Still to be checked: a real Android backup opens on a real iPhone.
 
 ### M2: browse, and receive a group
 
@@ -192,16 +195,17 @@ After this the app does everything the Android app does, except receive pictures
 
 ## CI
 
-In M1, following the `personal-rules` conventions for an iOS component:
+Built in M1, following the `personal-rules` conventions for an iOS component:
 
-- `.github/personal-rules.yml`: add `- name: ios`, `language: ios`, `path: ios` to `components`.
-- `ci.yml`: add `ios: ios` to `components`, and the `ios` job (a macOS runner that runs `ios/build.sh`)
-  to the `needs` of `ci-result`.
-- `ci.yml`: add `ios: app/schemas testdata` to `platforms`. A schema or sample change then tests both
-  apps, while pull requests with other Android changes do not start a macOS runner.
-- The release workflow builds the app without signing, so a tag that breaks iOS is not published.
+- `.github/personal-rules.yml` lists the component `ios`.
+- The `ios` job of `ci.yml` runs `ios/build.sh` on a macOS runner, and `ci-result` needs it.
+- `components` (`ios: ios`) and `platforms` (`ios: app/schemas testdata`) in `ci.yml` decide when it
+  runs. A schema or sample change tests both apps, while pull requests with other Android code do not
+  start a macOS runner.
+- The release workflow waits for the whole CI, which builds the app without signing, so a tag that breaks
+  iOS is not published.
 
-Add the iOS commands and rules to `CLAUDE.md` in the same pull request.
+The iOS commands and rules are in `CLAUDE.md`.
 
 ## Risks
 
