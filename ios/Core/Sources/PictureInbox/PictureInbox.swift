@@ -31,6 +31,16 @@ public struct PictureInbox: Sendable {
 
     // MARK: Writing, in the extension
 
+    /// Whether there is too little space left for a picture or two. When iOS cannot hand over a picture because the disk
+    /// is full, its error does not say so.
+    public var isDiskAlmostFull: Bool {
+        var folder = folder.deletingLastPathComponent()
+        folder.removeAllCachedResourceValues()
+        guard let free = try? folder.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity
+        else { return false }
+        return free < 50_000_000
+    }
+
     /// Starts a set. Nothing of it is in `sets()` before `NewPictureSet.finish()`.
     public func newSet() throws -> NewPictureSet {
         try newSet(at: .now)
