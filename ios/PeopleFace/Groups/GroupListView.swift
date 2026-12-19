@@ -7,6 +7,7 @@ struct GroupListView: View {
     @Bindable var navigation: Navigation
 
     @State private var isChoosingFile = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack(path: $navigation.path) {
@@ -29,6 +30,9 @@ struct GroupListView: View {
         .sheet(item: $navigation[isFullScreen: false], onDismiss: navigation.sheetClosed) { sheet($0) }
         .fullScreenCover(item: $navigation[isFullScreen: true], onDismiss: navigation.sheetClosed) { sheet($0) }
         .environment(navigation)
+        .onChange(of: scenePhase, initial: true) {
+            if scenePhase == .active { navigation.receiveSharedPictures() }
+        }
         .saveFailureAlert(isPresented: $navigation.isShowingSaveFailure)
         .cameraProblemAlert(isPresented: $navigation.isShowingCameraProblem)
         // Any file: apps that do not know the type of a group file may have saved it as something else.
@@ -53,6 +57,8 @@ struct GroupListView: View {
         case .receivedGroup(let group):
             ReceivedGroupView(database: database, received: group, navigation: navigation)
                 .id(group.id)
+        case .sharedPictures(let set):
+            SharedPicturesView(database: database, pictures: set, navigation: navigation)
         case .newGroup:
             NameNotesForm(title: "New group", nameHint: "Where they are from (school, club…)") { name, notes in
                 let id = try await database.addGroup(name: name, notes: notes)
@@ -120,7 +126,8 @@ struct GroupListView: View {
     }
 }
 
-private struct GroupRow: View {
+/// A group with its picture, and how many families and people it has.
+struct GroupRow: View {
     let item: GroupWithCounts
 
     var body: some View {

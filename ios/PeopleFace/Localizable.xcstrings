@@ -235,6 +235,16 @@
         }
       }
     },
+    "Add faces to which group?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar rostos a qual grupo?"
+          }
+        }
+      }
+    },
     "Add group" : {
       "localizations" : {
         "pt-BR" : {
@@ -445,6 +455,16 @@
         }
       }
     },
+    "Could not open these images." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir estas imagens."
+          }
+        }
+      }
+    },
     "Could not open this file." : {
       "localizations" : {
         "pt-BR" : {
@@ -501,6 +521,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível compartilhar este grupo."
+          }
+        }
+      }
+    },
+    "Create a group first, then share the photo again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie um grupo primeiro e depois compartilhe a foto novamente."
           }
         }
       }
