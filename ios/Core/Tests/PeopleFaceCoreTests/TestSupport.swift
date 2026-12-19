@@ -30,9 +30,41 @@ enum Shared {
     }
 }
 
-/// The JSON files describe groups as a group file does. Their photo numbers are those of the files in `pictures/`.
 struct SharedGroups: Decodable {
     var groups: [SharedGroup]
+}
+
+/// A group as the JSON files describe it. Core has a type of the same name, which the tests check against this one.
+/// Photo numbers are those of the files in `pictures/`.
+struct SharedGroup: Decodable, Equatable {
+    struct Tag: Decodable, Equatable {
+        var name: String
+        var color: Int32
+    }
+
+    struct Family: Decodable, Equatable {
+        var name: String
+        var notes: String
+        var tag: Int?
+        var people: [Person]
+    }
+
+    struct Person: Decodable, Equatable {
+        var name: String
+        var role: String
+        var notes: String
+        var placeholder: Bool
+        var photos: [Int]
+        var thumbnail: Int?
+    }
+
+    var name: String
+    var notes: String
+    var icon: Bool
+    var tags: [Tag]
+    var families: [Family]
+
+    var people: [Person] { families.flatMap(\.people) }
 }
 
 /// Everything in the database, read with the queries of the app. The pictures are compared byte by byte with the
@@ -58,7 +90,7 @@ func storedGroups(_ database: AppDatabase) throws -> [SharedGroup] {
                     #expect(row.thumb == thumbnail.map { thumbs[$0] })
                     #expect(row.person.roleLabel == "")
                     return SharedGroup.Person(
-                        name: row.person.name, role: row.person.role, notes: row.person.notes,
+                        name: row.person.name, role: row.person.role.rawValue, notes: row.person.notes,
                         placeholder: row.person.isPlaceholder, photos: photos, thumbnail: thumbnail)
                 }
                 return try SharedGroup.Family(
@@ -68,7 +100,7 @@ func storedGroups(_ database: AppDatabase) throws -> [SharedGroup] {
             #expect(item.familyCount == families.count)
             #expect(item.personCount == families.map(\.people.count).reduce(0, +))
             return SharedGroup(
-                name: item.group.name, notes: item.group.notes, hasIcon: item.group.icon != nil,
+                name: item.group.name, notes: item.group.notes, icon: item.group.icon != nil,
                 tags: tags.map { .init(name: $0.name, color: $0.color) }, families: families)
         }
     }
@@ -81,7 +113,7 @@ func insert(_ groups: [SharedGroup], into database: AppDatabase) throws {
         for group in groups {
             try db.execute(
                 sql: "INSERT INTO origin_groups (name, notes, icon, created_at) VALUES (?, ?, ?, ?)",
-                arguments: [group.name, group.notes, group.hasIcon ? Shared.picture("icon") : nil, createdAt])
+                arguments: [group.name, group.notes, group.icon ? Shared.picture("icon") : nil, createdAt])
             let groupId = db.lastInsertedRowID
             let tagIds = try group.tags.map { tag in
                 try db.execute(

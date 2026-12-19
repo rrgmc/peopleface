@@ -11,7 +11,7 @@ struct GroupFileTests {
     private let folder: TemporaryFolder
     /// The database of the app, with one group of its own.
     private let database: AppDatabase
-    private let current = SharedGroup(name: "Book club", notes: "Old data", hasIcon: true, tags: [], families: [])
+    private let current = SharedGroup(name: "Book club", notes: "Old data", icon: true, tags: [], families: [])
 
     init() async throws {
         folder = try TemporaryFolder()
@@ -122,7 +122,7 @@ struct GroupFileTests {
         #expect(try preview.icon == Shared.picture("icon"))
         #expect(preview.familyCount == expected.families.count && preview.personCount == expected.people.count)
         let withFace = expected.people.filter { $0.thumbnail != nil }.prefix(5)
-        #expect(preview.faces.map(\.role) == withFace.map(\.role))
+        #expect(preview.faces.map(\.role.rawValue) == withFace.map(\.role))
         #expect(try preview.faces.map(\.thumb) == withFace.map { try Shared.picture("\($0.thumbnail!)-thumb") })
         #expect(!preview.nameExists)
         #expect(try storedGroups(database) == [current])
