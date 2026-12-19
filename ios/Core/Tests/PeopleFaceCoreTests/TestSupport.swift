@@ -10,6 +10,7 @@ enum Shared {
     static let schemas = repository.appending(path: "app/schemas/com.rrgmc.peopleface.data.db.AppDatabase")
     static let groupFile = testData.appending(path: "sample.peopleface")
     static let iosBackup = testData.appending(path: "ios/backup.db")
+    static let iosGroupFile = testData.appending(path: "ios/group.peopleface")
 
     /// Every version that has a schema file.
     static let versions: [Int] = {
@@ -207,6 +208,7 @@ extension GroupFileError {
         switch self {
         case .notAGroup: "notAGroup"
         case .newerVersion: "newerVersion"
+        case .cannotBeSent: "cannotBeSent"
         case .failed: "failed"
         }
     }
