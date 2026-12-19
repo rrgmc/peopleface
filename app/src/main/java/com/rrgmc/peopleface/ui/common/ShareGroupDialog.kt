@@ -1,6 +1,7 @@
 package com.rrgmc.peopleface.ui.common
 
 import android.content.ClipData
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -36,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import com.rrgmc.peopleface.MainActivity
 import com.rrgmc.peopleface.R
 import com.rrgmc.peopleface.appContainer
 import com.rrgmc.peopleface.data.GroupSharing
@@ -140,5 +142,7 @@ private fun openShareMenu(context: Context, file: File, mimeType: String) {
         .putExtra(Intent.EXTRA_STREAM, uri)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     send.clipData = ClipData.newRawUri(file.name, uri) // lets the share menu itself read the file's name
-    context.startActivity(Intent.createChooser(send, null))
+    // This app takes group files too, but sending one to itself would only make a copy.
+    val self = arrayOf(ComponentName(context, MainActivity::class.java))
+    context.startActivity(Intent.createChooser(send, null).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, self))
 }
