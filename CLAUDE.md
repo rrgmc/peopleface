@@ -29,6 +29,7 @@ releases, changelog). This file holds only what is specific to this repository.
   synchronized folders: add a file to the folder, and do not edit the project for it.
 - `ios/Core/`: Swift package with data, sharing and image code. It never imports UIKit or SwiftUI.
 - `ios/App.xcconfig`: bundle identifier, version default and signing setup.
+- `ios/Info.plist`: only the type of the group files; Xcode adds the rest from the build settings.
 - `testdata/`: sample files every app must read the same way; `testdata/README.md` says how to change them.
 - `app/schemas/`: exported Room schemas, read by `MigrationTest`; commit the new one with every
   database version.
