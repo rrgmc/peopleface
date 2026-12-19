@@ -8,7 +8,7 @@ struct ContentView: View {
             ContentUnavailableView {
                 Label("No groups yet", systemImage: "person.3")
             } description: {
-                Text("Database version \(CoreInfo.databaseVersion)")
+                Text(verbatim: AppDatabase.fileName)
             }
             .navigationTitle(Text(verbatim: "PeopleFace"))
         }

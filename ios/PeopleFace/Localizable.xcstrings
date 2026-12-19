@@ -1,16 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Database version %lld" : {
-      "localizations" : {
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versão do banco de dados: %lld"
-          }
-        }
-      }
-    },
     "No groups yet" : {
       "localizations" : {
         "pt-BR" : {
