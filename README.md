@@ -16,6 +16,10 @@ Android app to remember people's names. Website: <https://rrgmc.github.io/people
   (the ? next to the name, or the checkbox when editing). It's shown in italics and left out of search and the quiz.
 - **Search** across names, families, groups, tags and notes (ignores accents).
 - **Quiz**: multiple choice or flashcards, per group or across all groups.
+- **Share a group** (group menu → Share group) with Quick Share, WhatsApp, email or any other app, in one of two ways:
+  - a group file (`.peopleface`) for people who have the app. They open it, or use Add shared group in the menu of the
+    first screen, and it is added as a new group next to their own. Your notes are only included if you say so.
+  - a PDF with the faces and names, which opens anywhere.
 - **Backup**: everything, including photos, lives in one SQLite file (`peopleface.db`).
   Settings → Export / Import database.
 - **About**: Settings → About shows the app version, author and a link to the source code.
@@ -60,7 +64,8 @@ Either way the APK can be downloaded from the repository's Releases page, includ
 ```
 app/src/main/java/com/rrgmc/peopleface/
   data/db/        Room entities, DAOs, database (origin_groups, families, persons, photos, tags)
-  data/           Repository, BackupManager, AppContainer
+  data/           Repository, BackupManager, GroupSharing, AppContainer
+  share/          PDF of faces and names
   image/          FaceDetector (ML Kit), CropMath, ImageUtils
   ui/             Compose screens: groups, families, family, person, tags, crop, search, quiz, settings
 ```
