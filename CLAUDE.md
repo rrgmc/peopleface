@@ -18,6 +18,7 @@ releases, changelog). This file holds only what is specific to this repository.
 
 - `app/src/main/java/com/rrgmc/peopleface/`: `data/` (Room database, repository, backup),
   `image/` (face detection, cropping), `ui/` (Compose screens).
+- `ios/PLAN.md`: plan for the iOS app (not built yet) and the file formats both apps must share.
 - `app/schemas/`: exported Room schemas, read by `MigrationTest`; commit the new one with every
   database version.
 - `docs/`: the website, served by GitHub Pages from `master` as is (no build; every file in it is
