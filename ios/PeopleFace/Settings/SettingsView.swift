@@ -2,7 +2,7 @@ import PeopleFaceCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings: the backup, and the way to About.
+/// Settings: the backup, the recent photos, and the way to About.
 struct SettingsView: View {
     let database: AppDatabase
     let navigation: Navigation
@@ -25,6 +25,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 backupSection
+                RecentPhotosSection()
                 Section {
                     NavigationLink { AboutView() } label: { Label("About", systemImage: "info.circle") }
                 }

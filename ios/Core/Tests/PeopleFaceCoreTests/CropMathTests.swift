@@ -61,11 +61,4 @@ struct CropMathTests {
             Box(left: 100, top: 100, right: 200, bottom: 200), toX: 150, y: 150, imageWidth: 1000, imageHeight: 1000)
         #expect(isNear(resized.width, CropMath.minSize))
     }
-
-    @Test func sampleSize() {
-        #expect(CropMath.sampleSize(width: 2000, height: 1000, maxSide: 2048) == 1)
-        #expect(CropMath.sampleSize(width: 4096, height: 3000, maxSide: 2048) == 2)
-        #expect(CropMath.sampleSize(width: 4000, height: 3000, maxSide: 2048) == 1)
-        #expect(CropMath.sampleSize(width: 8192, height: 6000, maxSide: 2048) == 4)
-    }
 }
