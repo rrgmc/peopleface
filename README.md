@@ -1,6 +1,6 @@
 # PeopleFace
 
-Android app to remember people's names.
+Android app to remember people's names. Website: <https://rrgmc.github.io/peopleface/>
 
 - **Groups**: where people are from (kid's school, club A, club B…). A group can have an icon, cut from a
   picture like a face but without face detection (tap the icon in the group screen's title).
