@@ -7,6 +7,10 @@ local.properties
 captures/
 .kotlin/
 
+# Swift package
+ios/Core/.build/
+ios/Core/.swiftpm/
+
 # personal-rules: worktrees and machine-local notes never get committed.
 .claude/worktrees/
 .claude/settings.local.json
