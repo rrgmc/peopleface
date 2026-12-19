@@ -183,11 +183,15 @@ can use fixed boxes.
 Done when faces from a real group photo can be assigned to a whole family, and the crops look like
 Android's.
 
-### M5: search and quiz
+### M5: search and quiz (built)
 
 - Search over names, families, groups, tags and notes, leaving out placeholder names.
 - Quiz with multiple choice and flashcards, per group or over all groups.
-- Settings and About.
+- Settings with the database size, and About.
+
+Some things differ from Android to fit iOS: search is a field on the first screen, not a screen of its own; a symbol
+marks the right and the wrong answer besides the color; and About shows the licenses of GRDB and ZIPFoundation, as they
+require. Their texts are in `PeopleFace/About/`: when you update a library, copy its `LICENSE` file again.
 
 After this the app does everything the Android app does, except receive pictures from other apps.
 
