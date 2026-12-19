@@ -96,11 +96,7 @@ struct ContentTests {
         let blue = TagColor(-14_776_091) // 0xFF1E88E5
         #expect(blue.alpha == 1 && blue.red == 0x1E / 255.0 && blue.green == 0x88 / 255.0 && blue.blue == 0xE5 / 255.0)
         // Of the colors that Android offers, only yellow gets black text.
-        let colors: [UInt32] = [
-            0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF00897B, 0xFF1E88E5, 0xFF3949AB, 0xFF8E24AA,
-            0xFFD81B60, 0xFF6D4C41, 0xFF757575, 0xFF212121,
-        ]
-        #expect(colors.filter { TagColor(Int32(bitPattern: $0)).needsDarkText } == [0xFFFDD835])
+        #expect(TagColor.choices.filter { TagColor($0).needsDarkText } == [Int32(bitPattern: 0xFFFDD835)])
         #expect(TagColor(-1).needsDarkText)
     }
 }
