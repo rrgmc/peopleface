@@ -7,6 +7,8 @@ enum Route: Hashable {
     case group(Int64)
     case family(Int64)
     case person(Int64)
+    /// With the people of one group, or of all groups without one.
+    case quiz(groupId: Int64? = nil, groupName: String? = nil)
 }
 
 /// Which screens are open, and the group files waiting to be shown. A file can arrive from another app at any

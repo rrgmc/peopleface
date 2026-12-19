@@ -13,6 +13,9 @@ struct GroupListView: View {
             ObservedContent(values: { database.groups() }) { list($0) }
                 .navigationTitle(Text(verbatim: "PeopleFace"))
                 .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Quiz", systemImage: "person.fill.questionmark") { navigation.path.append(.quiz()) }
+                    }
                     ToolbarItemGroup(placement: .topBarTrailing) {
                         newGroupButton
                         Button("Settings", systemImage: "gearshape") { navigation.sheet = .settings }
@@ -37,6 +40,7 @@ struct GroupListView: View {
         case .group(let id): GroupView(database: database, groupId: id)
         case .family(let id): FamilyView(database: database, familyId: id)
         case .person(let id): PersonView(database: database, personId: id)
+        case .quiz(let id, let name): QuizView(database: database, groupId: id, groupName: name)
         }
     }
 
@@ -105,6 +109,7 @@ struct GroupListView: View {
                 NavigationLink(value: Route.group(item.id)) { GroupRow(item: item) }
             }
             .listStyle(.plain)
+            .peopleSearchable(database)
         }
     }
 }

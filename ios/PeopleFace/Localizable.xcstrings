@@ -123,6 +123,16 @@
         }
       }
     },
+    "%lld right out of %lld" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acertos: %1$lld de %2$lld"
+          }
+        }
+      }
+    },
     "Add group" : {
       "localizations" : {
         "pt-BR" : {
@@ -149,6 +159,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicionar pessoas"
+          }
+        }
+      }
+    },
+    "Add photos to people to start practicing their names." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione fotos às pessoas para começar a praticar os nomes."
           }
         }
       }
@@ -189,6 +209,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos os dados atuais serão substituídos pelo conteúdo do arquivo selecionado. Isso não pode ser desfeito."
+          }
+        }
+      }
+    },
+    "All groups" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os grupos"
           }
         }
       }
@@ -523,12 +553,42 @@
         }
       }
     },
+    "Flashcard" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartão"
+          }
+        }
+      }
+    },
     "Group for PeopleFace" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grupo para o PeopleFace"
+          }
+        }
+      }
+    },
+    "I didn't know" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não sabia"
+          }
+        }
+      }
+    },
+    "I knew it" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eu sabia"
           }
         }
       }
@@ -633,12 +693,32 @@
         }
       }
     },
+    "Multiple choice" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Múltipla escolha"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome"
+          }
+        }
+      }
+    },
+    "Name, family, group, notes…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome, família, grupo, anotações…"
           }
         }
       }
@@ -669,6 +749,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nova etiqueta"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo"
           }
         }
       }
@@ -709,6 +799,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma etiqueta ainda"
+          }
+        }
+      }
+    },
+    "Nobody found." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém encontrado."
           }
         }
       }
@@ -829,12 +929,32 @@
         }
       }
     },
+    "Quiz" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz"
+          }
+        }
+      }
+    },
     "Replace" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Substituir"
+          }
+        }
+      }
+    },
+    "Right answer" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta certa"
           }
         }
       }
@@ -885,6 +1005,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome curto"
+          }
+        }
+      }
+    },
+    "Show name" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar nome"
           }
         }
       }
@@ -1121,6 +1251,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De onde são (escola, clube…)"
+          }
+        }
+      }
+    },
+    "Who is this?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quem é?"
+          }
+        }
+      }
+    },
+    "Wrong answer" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resposta errada"
           }
         }
       }
