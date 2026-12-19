@@ -8,4 +8,7 @@ release-environment: ''     # GitHub environment holding the signing secrets; ''
 # Features whose workflow the repository writes itself (ci, release): check audits what the rules
 # rely on, and never replaces the file with the template.
 custom: [release]
-components: []
+components:
+  - name: ios
+    language: ios
+    path: ios

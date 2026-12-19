@@ -35,13 +35,17 @@ jobs:
   # platform every time (/personal-rules:ci-mode full).
   changes:
     uses: RangelReale/personal-ai-rules/.github/workflows/changes.yml@v0.15.0
-    # with:
+    with:
       # More paths that never need a build (docs, *.md, .claude/, issue templates and editor
       # settings are built in):
       # ignore: site/ tools/dev/ Taskfile.yml
       # Components (see ci-component-*.yml), one per line: <name>: <paths>
-      # components: |
-      #   android: apps/android
+      components: |
+        ios: ios
+      # Main code that a component also uses: a change to the database schemas or to the sample
+      # files tests both apps.
+      platforms: |
+        ios: app/schemas testdata
       # Signals for jobs only some files need, one per line: <name>: <paths>
       # groups: |
       #   assets: assets/
@@ -50,6 +54,21 @@ jobs:
     needs: changes
     if: needs.changes.outputs.main == 'true'
     uses: RangelReale/personal-ai-rules/.github/workflows/android-ci.yml@v0.15.0
+
+  # iOS component ios in ios: tests Core and makes an unsigned simulator build with the component's
+  # own script, when its files changed or on a full run (macOS runners are few). The release relies
+  # on this job: a tag runs it, with the tag as the version.
+  ios:
+    needs: changes
+    if: (needs.changes.outputs.shared == 'true' && needs.changes.outputs.full == 'true') || contains(fromJSON(needs.changes.outputs.components), 'ios')
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        env:
+          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: ./ios/build.sh
 
   # Fragments in changelog.d/; passes when the repository keeps none.
   changelog:
@@ -61,7 +80,7 @@ jobs:
   # touching the protection: list every other job in needs.
   ci-result:
     name: CI result
-    needs: [changes, build, changelog]
+    needs: [changes, build, ios, changelog]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5

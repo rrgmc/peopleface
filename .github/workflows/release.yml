@@ -28,7 +28,9 @@ jobs:
     if: github.ref_type == 'tag'
     uses: RangelReale/personal-ai-rules/.github/workflows/release-check.yml@v0.15.0
 
-  # Every check of the CI must pass on the tag before the release is published.
+  # Every check of the CI must pass on the tag before the release is published. On a new tag the CI
+  # also runs its ios job, which tests Core and builds the iOS app without signing, so a tag that
+  # breaks iOS is not published and no second iOS build is needed here. No iOS file is published.
   ci:
     needs: check
     uses: ./.github/workflows/ci.yml
