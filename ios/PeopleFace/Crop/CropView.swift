@@ -18,6 +18,7 @@ struct CropView: View {
     @FocusState private var isFilterFocused: Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.dynamicTypeSize) private var textSize
 
     init(database: AppDatabase, request: CropRequest) {
         self.database = database
@@ -146,7 +147,9 @@ struct CropView: View {
                             isFilterFocused = false // The search is over, and the button needs the room.
                         }
                     }
+                    if textSize.isAccessibilitySize { hint }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding([.horizontal, .top])
             }
             buttons
@@ -155,34 +158,56 @@ struct CropView: View {
         .background(Color(.systemBackground))
     }
 
-    private var hintAndPreview: some View {
-        HStack(alignment: .top, spacing: 12) {
-            if let picture = session.picture, let crop = session.crop {
-                CropPreview(picture: picture, crop: crop)
+    @ViewBuilder private var hintAndPreview: some View {
+        // Very large text gets the whole width, and the hint comes after what the user needs each time.
+        if textSize.isAccessibilitySize {
+            HStack(spacing: 12) {
+                preview
+                question
             }
-            VStack(alignment: .leading, spacing: 8) {
-                if session.picture != nil {
+            searchField
+        } else {
+            HStack(alignment: .top, spacing: 12) {
+                preview
+                VStack(alignment: .leading, spacing: 8) {
                     hint
-                        .font(.footnote)
+                    question
+                    searchField
                 }
-                if isForSeveral {
-                    Text("Who is this?")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                }
-                if isForGroup {
-                    TextField("Search name…", text: $filter)
-                        .textFieldStyle(.roundedBorder)
-                        .autocorrectionDisabled()
-                        .submitLabel(.search)
-                        .focused($isFilterFocused)
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    private var hint: Text {
+    @ViewBuilder private var preview: some View {
+        if let picture = session.picture, let crop = session.crop {
+            CropPreview(picture: picture, crop: crop)
+        }
+    }
+
+    @ViewBuilder private var question: some View {
+        if isForSeveral {
+            Text("Who is this?")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    @ViewBuilder private var searchField: some View {
+        if isForGroup {
+            TextField("Search name…", text: $filter)
+                .textFieldStyle(.roundedBorder)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .focused($isFilterFocused)
+        }
+    }
+
+    @ViewBuilder private var hint: some View {
+        if session.picture != nil { hintText.font(.footnote) }
+    }
+
+    private var hintText: Text {
         if use.sessionUse == .groupIcon {
             Text("Drag the square or a corner to choose the icon, pinch to zoom.")
         } else if session.faces.isEmpty {
@@ -214,6 +239,7 @@ struct CropView: View {
                     .labelStyle(.titleAndIcon)
             }
             .buttonStyle(.bordered)
+            .layoutPriority(1) // The other button takes what is left.
             .disabled(session.isSaving)
         }
         Button(action: save) {

@@ -9,8 +9,12 @@ struct RecentPhotosSection: View {
 
     var body: some View {
         Section {
-            Button("Clear recent photos (\(count))", systemImage: "trash", action: clear)
-                .disabled(count == 0)
+            Button(action: clear) {
+                // A disabled button in a form turns black instead of gray.
+                Label("Clear recent photos (\(count))", systemImage: "trash")
+                    .foregroundStyle(count > 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+            }
+            .disabled(count == 0)
         } header: {
             Text("Recent photos")
         } footer: {

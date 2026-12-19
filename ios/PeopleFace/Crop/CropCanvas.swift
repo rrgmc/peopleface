@@ -50,6 +50,7 @@ private struct ZoomedCanvas: View {
         .overlay(alignment: .bottom) {
             if session.faces.count > 1 { steps }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge) // Larger buttons would cover the picture.
     }
 
     private var steps: some View {
