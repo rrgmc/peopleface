@@ -1,0 +1,13 @@
+// Build settings of the app, for Debug and Release. The project file refers to this file.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.rrgmc.peopleface
+
+// The version comes from the release tag: build.sh passes it. Never edit it here.
+MARKETING_VERSION = 0.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// The signing team is not in the repository. To run the app on an iPhone, create ios/Local.xcconfig,
+// which git ignores, with this one line (the 10-character Team ID of your Apple account):
+//   DEVELOPMENT_TEAM = XXXXXXXXXX
+CODE_SIGN_STYLE = Automatic
+#include? "Local.xcconfig"

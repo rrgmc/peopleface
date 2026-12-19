@@ -1,0 +1,398 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld families" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld family"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld families"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld famílias"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld família"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld famílias"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld people" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld person"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld people"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoas"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoa"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pessoas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "All current data will be replaced by the contents of the selected file. This cannot be undone." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os dados atuais serão substituídos pelo conteúdo do arquivo selecionado. Isso não pode ser desfeito."
+          }
+        }
+      }
+    },
+    "Backup" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Check that this phone has free space, then try again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique se este celular tem espaço livre e tente de novo."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "Could not open your data" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir seus dados"
+          }
+        }
+      }
+    },
+    "Could not read your groups" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler seus grupos"
+          }
+        }
+      }
+    },
+    "Database exported." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banco de dados exportado."
+          }
+        }
+      }
+    },
+    "Database restored" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banco de dados restaurado"
+          }
+        }
+      }
+    },
+    "Everything, including photos, is stored in a single database file. Export it to keep a copy (Files, computer…) and import it to restore on this or another phone." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo, inclusive as fotos, fica guardado em um único arquivo de banco de dados. Exporte-o para manter uma cópia (Arquivos, computador…) e importe-o para restaurar neste ou em outro celular."
+          }
+        }
+      }
+    },
+    "Export database" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar banco de dados"
+          }
+        }
+      }
+    },
+    "Export failed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao exportar"
+          }
+        }
+      }
+    },
+    "Groups are the places where you meet people: your kid's school, a club, work…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos são os lugares onde você conhece pessoas: a escola do seu filho, um clube, o trabalho…"
+          }
+        }
+      }
+    },
+    "Import database" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar banco de dados"
+          }
+        }
+      }
+    },
+    "Import failed" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao importar"
+          }
+        }
+      }
+    },
+    "No groups yet" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum grupo ainda"
+          }
+        }
+      }
+    },
+    "Nothing was deleted: the database file is still on this phone." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada foi excluído: o arquivo do banco de dados continua neste celular."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Replace" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Substituir"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurações"
+          }
+        }
+      }
+    },
+    "The app now shows the restored data." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O app agora mostra os dados restaurados."
+          }
+        }
+      }
+    },
+    "The database file could not be read. Check that this phone has free space, then try again." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o arquivo do banco de dados. Verifique se este celular tem espaço livre e tente de novo."
+          }
+        }
+      }
+    },
+    "The database file is damaged." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O arquivo do banco de dados está danificado."
+          }
+        }
+      }
+    },
+    "The file could not be imported. Check that it can be opened and that this phone has free space. Your data was not changed." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível importar o arquivo. Verifique se ele pode ser aberto e se este celular tem espaço livre. Seus dados não foram alterados."
+          }
+        }
+      }
+    },
+    "This database is damaged. Your data was not changed." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este banco de dados está danificado. Seus dados não foram alterados."
+          }
+        }
+      }
+    },
+    "This database is from a newer version of PeopleFace. Update the app to import it. Your data was not changed." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este banco de dados é de uma versão mais nova do PeopleFace. Atualize o app para importá-lo. Seus dados não foram alterados."
+          }
+        }
+      }
+    },
+    "This file is not a PeopleFace database. Your data was not changed." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este arquivo não é um banco de dados do PeopleFace. Seus dados não foram alterados."
+          }
+        }
+      }
+    },
+    "To bring your groups from another phone, open Settings and import its database." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para trazer seus grupos de outro celular, abra Configurações e importe o banco de dados dele."
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
+    "Your data was saved by a newer version of PeopleFace. Update the app to open it." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus dados foram salvos por uma versão mais nova do PeopleFace. Atualize o app para abri-los."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
