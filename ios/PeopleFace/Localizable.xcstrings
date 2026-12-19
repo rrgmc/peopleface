@@ -93,6 +93,36 @@
         }
       }
     },
+    "Add group" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar grupo"
+          }
+        }
+      }
+    },
+    "Add shared group" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar grupo compartilhado"
+          }
+        }
+      }
+    },
+    "Adult" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adulto"
+          }
+        }
+      }
+    },
     "All current data will be replaced by the contents of the selected file. This cannot be undone." : {
       "localizations" : {
         "pt-BR" : {
@@ -133,12 +163,42 @@
         }
       }
     },
+    "Child" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criança"
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fechar"
+          }
+        }
+      }
+    },
+    "Could not add the group" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível adicionar o grupo"
+          }
+        }
+      }
+    },
+    "Could not open this file." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir este arquivo."
           }
         }
       }
@@ -153,12 +213,12 @@
         }
       }
     },
-    "Could not read your groups" : {
+    "Could not read your data" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível ler seus grupos"
+            "value" : "Não foi possível ler seus dados"
           }
         }
       }
@@ -213,6 +273,26 @@
         }
       }
     },
+    "Face size" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho dos rostos"
+          }
+        }
+      }
+    },
+    "Family" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Família"
+          }
+        }
+      }
+    },
     "Groups are the places where you meet people: your kid's school, a club, work…" : {
       "localizations" : {
         "pt-BR" : {
@@ -243,12 +323,72 @@
         }
       }
     },
+    "Individuals" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pessoas avulsas"
+          }
+        }
+      }
+    },
+    "It will be added as a new group. Your other groups stay as they are." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ele será adicionado como um novo grupo. Seus outros grupos ficam como estão."
+          }
+        }
+      }
+    },
+    "Large" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grande"
+          }
+        }
+      }
+    },
+    "More options" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais opções"
+          }
+        }
+      }
+    },
+    "No families yet. A family can also be a single person." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma família ainda. Uma família também pode ser uma única pessoa."
+          }
+        }
+      }
+    },
     "No groups yet" : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum grupo ainda"
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
           }
         }
       }
@@ -273,6 +413,42 @@
         }
       }
     },
+    "Photo %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Photo %1$lld of %2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Photos (%lld)" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos (%lld)"
+          }
+        }
+      }
+    },
+    "Placeholder name" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome provisório"
+          }
+        }
+      }
+    },
     "Replace" : {
       "localizations" : {
         "pt-BR" : {
@@ -289,6 +465,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Configurações"
+          }
+        }
+      }
+    },
+    "Small" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pequeno"
           }
         }
       }
@@ -363,6 +549,36 @@
         }
       }
     },
+    "This file is not a PeopleFace group, or it is damaged. To restore a backup, use Settings → Import database." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este arquivo não é um grupo do PeopleFace ou está danificado. Para restaurar um backup, use Configurações → Importar banco de dados."
+          }
+        }
+      }
+    },
+    "This group was shared from a newer version of PeopleFace. Update the app to add it." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este grupo foi compartilhado de uma versão mais nova do PeopleFace. Atualize o app para adicioná-lo."
+          }
+        }
+      }
+    },
+    "Thumbnail" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miniatura"
+          }
+        }
+      }
+    },
     "To bring your groups from another phone, open Settings and import its database." : {
       "localizations" : {
         "pt-BR" : {
@@ -379,6 +595,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
+    "Unnamed family" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Família sem nome"
+          }
+        }
+      }
+    },
+    "You already have a group with this name. This adds a second one." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você já tem um grupo com este nome. Isto adiciona um segundo."
           }
         }
       }

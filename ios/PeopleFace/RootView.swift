@@ -4,6 +4,7 @@ import SwiftUI
 /// The groups, once the database is open. Until then, the progress or the problem.
 struct RootView: View {
     let store: DatabaseStore
+    let navigation: Navigation
 
     var body: some View {
         Group {
@@ -11,12 +12,16 @@ struct RootView: View {
             case .loading:
                 ProgressView()
             case .ready(let database):
-                GroupListView(database: database)
+                GroupListView(database: database, navigation: navigation)
             case .failed(let error):
                 DatabaseErrorView(error: error) {
                     Task { await store.open() }
                 }
             }
+        }
+        // A group file opened from another app, also when that starts the app.
+        .onOpenURL { url in
+            if url.isFileURL { navigation.receive(url) }
         }
         .task {
             ExportFile.removeAll()

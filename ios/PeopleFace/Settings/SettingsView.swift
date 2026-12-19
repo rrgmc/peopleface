@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 /// Settings: for now, only the backup.
 struct SettingsView: View {
     let database: AppDatabase
+    let navigation: Navigation
     @Environment(\.dismiss) private var dismiss
 
     private enum Work { case exporting, importing }
@@ -33,6 +34,8 @@ struct SettingsView: View {
                 }
         }
         .interactiveDismissDisabled(work != nil)
+        // A received group must not close the settings in the middle of something.
+        .onChange(of: isBusy) { navigation.isSheetBusy = isBusy }
         .sheet(item: $exportFile) { file in
             ShareSheet(url: file.url) { completed in
                 wasShared = completed
@@ -71,6 +74,10 @@ struct SettingsView: View {
         } message: { problem in
             Text(problem.message)
         }
+    }
+
+    private var isBusy: Bool {
+        work != nil || exportFile != nil || isChoosingFile || isConfirmingImport || isImportDone || isShowingProblem
     }
 
     private var backupSection: some View {
