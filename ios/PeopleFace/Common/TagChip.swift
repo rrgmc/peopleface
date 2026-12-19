@@ -26,10 +26,14 @@ struct TagChip: View {
             .foregroundStyle(color.needsDarkText ? .black : .white)
             .padding(.horizontal, isCompact ? 4 : 6)
             .padding(.vertical, isCompact ? 0 : 2)
-            .background(
-                Color(.sRGB, red: color.red, green: color.green, blue: color.blue, opacity: color.alpha),
-                in: .rect(cornerRadius: 4))
+            .background(Color(color), in: .rect(cornerRadius: 4))
             .padding(isCompact ? 1.5 : 0)
             .background(isCompact ? Color(.secondarySystemGroupedBackground) : .clear, in: .rect(cornerRadius: 5))
+    }
+}
+
+extension Color {
+    init(_ color: TagColor) {
+        self.init(.sRGB, red: color.red, green: color.green, blue: color.blue, opacity: color.alpha)
     }
 }

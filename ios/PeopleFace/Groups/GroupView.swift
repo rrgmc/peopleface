@@ -7,25 +7,60 @@ struct GroupView: View {
     let groupId: Int64
 
     @AppStorage(FaceSize.key) private var faceSize = FaceSize.normal
+    @State private var isConfirmingDelete = false
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
-        ObservedDetail(values: { database.group(groupId) }) { content in
+        ObservedDetail(route: .group(groupId), values: { database.group(groupId) }) { content in
             list(content)
                 .navigationTitle(content.group.name)
                 .toolbar {
                     ToolbarItem(placement: .principal) { title(content.group) }
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        Button("New family", systemImage: "plus") {
+                            navigation.sheet = .addPeople(.newFamily(groupId: groupId))
+                        }
+                        menu(content)
+                    }
+                }
+                .deleteConfirmation(
+                    "Delete group?", isPresented: $isConfirmingDelete,
+                    message: "\"\(content.group.name)\" and all its families, people and photos will be deleted."
+                ) {
+                    Task {
+                        if await navigation.save({ try await database.deleteGroup(groupId) }) {
+                            navigation.close([.group(groupId)])
+                        }
+                    }
                 }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu("More options", systemImage: "ellipsis") {
-                    Picker("Face size", selection: $faceSize) {
-                        ForEach(FaceSize.allCases) { Text($0.label) }
-                    }
-                    .pickerStyle(.menu)
+    }
+
+    private func menu(_ content: GroupContent) -> some View {
+        Menu("More options", systemImage: "ellipsis") {
+            let peopleCount = content.individuals.count + content.families.map(\.members.count).reduce(0, +)
+            if peopleCount > 0 {
+                Button("Share group", systemImage: "square.and.arrow.up") {
+                    navigation.sheet = .shareGroup(content.group, peopleCount: peopleCount)
                 }
             }
+            addIndividualsButton
+            Button("Tags", systemImage: "tag") { navigation.sheet = .tags(groupId: groupId) }
+            Picker("Face size", systemImage: "person.crop.circle", selection: $faceSize) {
+                ForEach(FaceSize.allCases) { Text($0.label) }
+            }
+            .pickerStyle(.menu)
+            Section {
+                Button("Edit", systemImage: "pencil") { navigation.sheet = .editGroup(content.group) }
+                Button("Delete", systemImage: "trash", role: .destructive) { isConfirmingDelete = true }
+            }
+        }
+    }
+
+    private var addIndividualsButton: some View {
+        Button("Add individuals", systemImage: "person.badge.plus") {
+            navigation.sheet = .addPeople(.individuals(groupId: groupId))
         }
     }
 
@@ -53,15 +88,25 @@ struct GroupView: View {
             if !content.individuals.isEmpty {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Individuals")
-                            .font(.headline)
-                            .accessibilityAddTraits(.isHeader)
+                        HStack {
+                            Text("Individuals")
+                                .font(.headline)
+                                .accessibilityAddTraits(.isHeader)
+                            Spacer()
+                            addIndividualsButton
+                                .labelStyle(.iconOnly)
+                                .buttonStyle(.borderless)
+                        }
                         Faces(people: content.individuals, size: faceSize, showsTags: true)
                     }
                 }
             }
             Section {
-                ForEach(content.families) { FamilyRow(family: $0, faceSize: faceSize) }
+                ReorderableRows(items: content.families) { order in
+                    await navigation.save { try await database.reorderFamilies(groupId: groupId, order) }
+                } row: {
+                    FamilyRow(family: $0, faceSize: faceSize)
+                }
             }
         }
         .listRowSpacing(8)
