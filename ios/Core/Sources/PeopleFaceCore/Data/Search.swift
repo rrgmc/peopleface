@@ -70,4 +70,14 @@ extension AppDatabase {
     public func peopleSearch() -> some AsyncSequence<PeopleSearch, any Error> & Sendable {
         observe { PeopleSearch(try Queries.allPersonRows($0)) }
     }
+
+    /// The people of one group, sorted by name and ready to be searched, like `groups()`.
+    public func people(groupId: Int64) -> some AsyncSequence<PeopleSearch, any Error> & Sendable {
+        observe { PeopleSearch(try Queries.personRows($0, groupId: groupId).sortedByName { $0.person.name }) }
+    }
+
+    /// The people of one family in their chosen order, like `people(groupId:)`.
+    public func people(familyId: Int64) -> some AsyncSequence<PeopleSearch, any Error> & Sendable {
+        observe { PeopleSearch(try Queries.personRows($0, familyId: familyId)) }
+    }
 }

@@ -122,4 +122,19 @@ struct SearchTests {
         try await database.queue.write { try $0.execute(sql: "DELETE FROM origin_groups") }
         #expect(try await values.next()?.people.isEmpty == true)
     }
+
+    @Test func peopleOfOneGroupOrFamily() async throws {
+        let club = try await addGroup("Club")
+        let silva = try await addFamily(club, "Silva", adults: ["Rui"], children: ["Ana"])
+        try await addFamily(club, "Costa", adults: ["Eva"])
+        try await addFamily(addGroup("School"), "Lima", adults: ["Bia"])
+
+        var group = database.people(groupId: club).makeAsyncIterator()
+        let people = try #require(try await group.next())
+        #expect(people.people.map(\.row.person.name) == ["Ana", "Eva", "Rui"])
+        #expect(people.matching("silva").map(\.familyLabel) == ["Silva · Rui", "Silva · Ana"])
+
+        var family = database.people(familyId: silva).makeAsyncIterator()
+        #expect(try await family.next()?.people.map(\.row.person.name) == ["Rui", "Ana"])
+    }
 }
