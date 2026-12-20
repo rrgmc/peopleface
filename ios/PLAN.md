@@ -8,13 +8,14 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: M0 is done. M1 to M5 are built, but the checks of M1 to M4 on real phones are still to be done. M6 is next.
+Status: M0 is done. M1 to M6 are built, but the checks of M1 to M4 and M6 on real phones are still to be done. M7 is
+next.
 
 ## Decisions
 
 | Decision | Choice | Why |
 |---|---|---|
-| Minimum iOS | 18 | Runs on every iPhone that iOS 17 does, and has the Swift version of Vision |
+| Minimum iOS | 17 | The owner's iPad (6th generation) stops at iPadOS 17 |
 | Devices | iPhone only at first | iPads still run it, in an iPhone-size window; an iPad layout can come later |
 | Version | The same `vX.Y.Z` tag as Android | One repository, one version, one changelog |
 | Distribution | From Xcode onto your own iPhone at first | TestFlight and the App Store need the paid Apple developer program |
@@ -33,12 +34,14 @@ Settled by what the app already is:
 ios/
   PeopleFace.xcodeproj    the app; synchronized folders, so adding a file does not edit the project
   PeopleFace/             SwiftUI screens, String Catalog, assets
+  ShareExtension/         receives pictures from other apps
   Info.plist              the type of the group files; build settings give the rest
   Core/                   Swift package without UIKit or SwiftUI, tested with `swift test` on the Mac
     Sources/PeopleFaceCore/
       Data/               records, queries, migrations, backup
       Sharing/            group file reader and writer
       Image/              crop maths, decoding, JPEG output, face detection
+    Sources/PictureInbox/ hands shared pictures from the extension to the app; does not need the rest of Core
   build.sh                tests Core, then builds the app for the simulator without signing
 testdata/                 sample files both apps test against (see its README)
   ios/                    a backup and a group file made by the iOS code, which Android tests read
@@ -109,7 +112,7 @@ group file format change. Until iOS supports the new version, backups from Andro
 |---|---|---|
 | `Repository`, Room flows | GRDB queries, `ValueObservation` | Keep the SQL of `Daos.kt` |
 | `NameOrder`, `normalizeForSearch` | `String` comparison and folding that ignore case and accents | Port the tests too |
-| `FaceDetector` (ML Kit) | Vision face rectangles | Coordinates are 0 to 1 from the **bottom** left. Boxes differ from ML Kit's, so retune `FACE_SCALE` and `DOWN_SHIFT` on real photos |
+| `FaceDetector` (ML Kit) | `VNDetectFaceRectanglesRequest` of Vision, always revision 3 | Coordinates are 0 to 1 from the **bottom** left. Boxes differ from ML Kit's, so retune `FACE_SCALE` and `DOWN_SHIFT` on real photos |
 | `CropMath`, `ViewZoom` | Direct ports | Port `CropMathTest` and `ViewZoomTest` with the same numbers |
 | `ImageUtils` | ImageIO and Core Graphics | Apply the photo's orientation. Avoid `UIGraphicsImageRenderer` defaults: at 3x, a 512 point image has 1536 pixels and Android rejects it |
 | Gallery, files, camera | `PhotosPicker`, `fileImporter`, `UIImagePickerController` | Only the camera needs a permission text. Up to 10 pictures at once |
@@ -200,11 +203,28 @@ require. Their texts are in `PeopleFace/About/`: when you update a library, copy
 
 After this the app does everything the Android app does, except receive pictures from other apps.
 
-### M6: receive pictures from other apps
+### M6: receive pictures from other apps (built, four checks left)
 
-- A share extension that copies up to 10 pictures into a folder shared with the app (an App Group).
-  The app then asks for the group and opens the crop screen.
+- A share extension copies up to 10 pictures into a folder shared with the app (an App Group,
+  `group.com.rrgmc.peopleface`). Of more than 10 it takes the first 10, and says so.
 - An extension cannot reliably open its app, so it ends with "Open PeopleFace to continue".
+- When the app becomes active, it asks for the group and opens the crop screen. The question waits for an open form
+  or crop screen, as received group files do. Pictures shared at different times are asked about one after another.
+
+The extension writes a set of pictures aside and moves it into place in one step, so the app never sees half of one.
+The pictures stay there until the user chooses a group, or cancels, which deletes them. Sets that were never
+answered are deleted after 7 days.
+
+The extension copies files and never decodes them, because iOS gives it only about 120 MB. iOS itself decodes a picture
+that another app shares as a `UIImage`; a very large one may be too much for the extension.
+
+Still to be checked on a real iPhone:
+
+- sharing from Photos and from WhatsApp, also photos that are only in iCloud;
+- large pictures stay below the memory limit of the extension;
+- the app and the extension are signed with the App Group;
+- an app that shares files with SwiftUI's `ShareLink`. In the simulator, files offered in that way were gone before the
+  extension could read them, and it said that it could not open the images.
 
 ### M7: release
 
@@ -233,4 +253,5 @@ The iOS commands and rules are in `CLAUDE.md`.
 | The two apps drift apart in format | Shared `testdata/`, and CI for both apps when it or the schemas change |
 | Vision finds fewer or other faces than ML Kit in large group photos | Compare both on the same photos early in M4 |
 | Vision may not work in the simulator | Check face detection on a real iPhone |
+| Screens may behave differently on iOS 17 than in a simulator with a newer iOS | Try the app on the iPad with iPadOS 17 |
 | Apps signed with a free Apple account stop opening after 7 days | Fine while developing; join the paid program before giving the app to anyone |

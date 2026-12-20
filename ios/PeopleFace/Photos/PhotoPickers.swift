@@ -185,7 +185,7 @@ private struct RecentPhotosView: View {
             ScrollView {
                 LazyVGrid(columns: Array(repeating: GridItem(spacing: 6), count: 3), spacing: 6) {
                     ForEach(Array(photos.enumerated()), id: \.element) { index, photo in
-                        Button { choose(photo) } label: { RecentPhoto(url: photo) }
+                        Button { choose(photo) } label: { PictureTile(url: photo) }
                             .buttonStyle(.plain)
                             .accessibilityLabel(Text("Photo \(index + 1) of \(photos.count)"))
                     }
@@ -204,7 +204,8 @@ private struct RecentPhotosView: View {
     }
 }
 
-private struct RecentPhoto: View {
+/// A small square with the middle of a picture.
+struct PictureTile: View {
     let url: URL
     @State private var picture: SourcePicture?
 

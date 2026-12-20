@@ -54,7 +54,10 @@ final class ReceivedGroup: Identifiable, Hashable {
     /// For some files iOS puts a copy into the app's own inbox, and leaves it to the app to delete that.
     private static func removeFromInbox(_ source: URL) {
         let inbox = URL.documentsDirectory.appending(path: "Inbox", directoryHint: .isDirectory)
-        if source.deletingLastPathComponent().resolvingSymlinksInPath().path() == inbox.resolvingSymlinksInPath().path() {
+        // Parts and not paths: one path may end with a slash and the other not.
+        if source.deletingLastPathComponent().resolvingSymlinksInPath().pathComponents
+            == inbox.resolvingSymlinksInPath().pathComponents
+        {
             try? FileManager.default.removeItem(at: source)
         }
     }

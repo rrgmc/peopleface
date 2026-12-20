@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import PeopleFaceCore
+import PictureInbox
 
 /// A screen on top of the list of groups.
 enum Route: Hashable {
@@ -11,15 +12,17 @@ enum Route: Hashable {
     case quiz(groupId: Int64? = nil, groupName: String? = nil)
 }
 
-/// Which screens are open, and the group files waiting to be shown. A file can arrive from another app at any
-/// moment: before the database is open, on any screen, or while another one is shown.
+/// Which screens are open, and what arrived from other apps and waits to be shown: group files and shared pictures.
+/// They can arrive at any moment: before the database is open, on any screen, or while another one is shown.
 @MainActor @Observable
 final class Navigation {
-    /// What is open over the screens. Screens open sheets only through `sheet`, so a received group never has to be
+    /// What is open over the screens. Screens open sheets only through `sheet`, so what arrives never has to be
     /// shown on top of one.
     enum Sheet: Hashable, Identifiable {
         case settings
         case receivedGroup(ReceivedGroup)
+        /// Asks which group the pictures are for.
+        case sharedPictures(PictureSet)
         case newGroup
         case editGroup(GroupRecord)
         case editFamily(FamilyRecord)
@@ -34,7 +37,7 @@ final class Navigation {
 
         var id: Self { self }
 
-        /// Whether it can be closed for a received group. In the others, something could be lost.
+        /// Whether it can be closed for something that arrived. In the others, something could be lost.
         var givesWay: Bool {
             switch self {
             case .settings, .photo, .photos(.library, _), .photos(.files, _), .photos(.recent, _): true
@@ -55,7 +58,7 @@ final class Navigation {
     var sheet: Sheet?
     /// Set by a sheet that gives way to others, while it does something that must not be interrupted.
     var isSheetBusy = false {
-        didSet { if !isSheetBusy, sheet?.givesWay == true { showNextReceivedGroup() } }
+        didSet { if !isSheetBusy, sheet?.givesWay == true { showNextArrival() } }
     }
     /// Whether to say that a change was not saved.
     var isShowingSaveFailure = false
@@ -65,19 +68,33 @@ final class Navigation {
     private(set) var hasRecentPhotos = !RecentPhotos().list().isEmpty
     /// Opens when the sheet before it is closed.
     private var nextSheet: Sheet?
-    private var received: [ReceivedGroup] = []
+    /// The sheets for what arrived, in that order.
+    private var arrivals: [Sheet] = []
 
     /// Takes a file from another app, or one chosen by the user, and shows it as soon as possible.
     func receive(_ url: URL) {
-        received.append(ReceivedGroup(url))
-        showNextReceivedGroup()
+        arrivals.append(.receivedGroup(ReceivedGroup(url)))
+        showNextArrival()
     }
 
-    /// Received groups are shown one after another. One waits until a sheet that may hold something unsaved is closed.
-    func showNextReceivedGroup() {
-        if received.isEmpty || isSheetBusy || nextSheet != nil { return }
+    /// Looks for pictures from the share extension, which cannot tell the app about them. They stay in the inbox until
+    /// the user chooses a group or cancels, so nothing is lost if the app is stopped before that.
+    func receiveSharedPictures() {
+        guard let inbox = PictureInbox.inAppGroup() else { return }
+        inbox.cleanUp()
+        let found = inbox.sets().map(Sheet.sharedPictures)
+        arrivals.removeAll { arrival in
+            if case .sharedPictures = arrival { !found.contains(arrival) } else { false }
+        }
+        arrivals += found.filter { $0 != sheet && !arrivals.contains($0) }
+        showNextArrival()
+    }
+
+    /// What arrived is shown one after another. It waits until a sheet that may hold something unsaved is closed.
+    private func showNextArrival() {
+        if arrivals.isEmpty || isSheetBusy || nextSheet != nil { return }
         guard let sheet else {
-            sheet = .receivedGroup(received.removeFirst())
+            sheet = arrivals.removeFirst()
             return
         }
         if sheet.givesWay { self.sheet = nil } // Comes back here once it is closed.
@@ -100,7 +117,7 @@ final class Navigation {
             nextSheet = nil
             sheet = next
         } else {
-            showNextReceivedGroup()
+            showNextArrival()
         }
     }
 
