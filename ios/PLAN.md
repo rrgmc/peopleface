@@ -8,8 +8,8 @@ Android app. It shares two **file formats**, and those are the contract between 
 | Group file (`.peopleface`) | One group: a zip with JSON and pictures | Share a group between any two phones; added as a new group |
 | Database (`peopleface.db`) | Everything, as one SQLite file | Backup, and moving to another phone; replaces everything |
 
-Status: M0 is done. M1 to M6 are built, but the checks of M1 to M4 and M6 on real phones are still to be done. M7 is
-next.
+Status: M0 is done. M1 to M6 are built, but the checks of M1 to M4 and M6 on real phones are still to be done. Of
+M7, only the decision on distribution is left.
 
 ## Decisions
 
@@ -43,6 +43,7 @@ ios/
       Image/              crop maths, decoding, JPEG output, face detection
     Sources/PictureInbox/ hands shared pictures from the extension to the app; does not need the rest of Core
   build.sh                tests Core, then builds the app for the simulator without signing
+  app-icon.py             draws the app icon from the Android icon; run it after changing that one
 testdata/                 sample files both apps test against (see its README)
   ios/                    a backup and a group file made by the iOS code, which Android tests read
 ```
@@ -226,9 +227,10 @@ Still to be checked on a real iPhone:
 - an app that shares files with SwiftUI's `ShareLink`. In the simulator, files offered in that way were gone before the
   extension could read them, and it said that it could not open the images.
 
-### M7: release
+### M7: release (one decision left)
 
-- App icon, README, website, and a decision on TestFlight or the App Store.
+- App icon, README and website: done.
+- Still to be decided: TestFlight or the App Store.
 - The App Store would also need a privacy policy, store texts and screenshots with invented people.
 
 ## CI
