@@ -1,5 +1,5 @@
 import Foundation
-import Synchronization
+import os
 import Testing
 @testable import PeopleFaceCore
 
@@ -21,7 +21,7 @@ struct CropSessionTests {
 
     /// Keeps what a session stores.
     private final class Stored: Sendable {
-        private let values = Mutex<[CropSession.Cut]>([])
+        private let values = OSAllocatedUnfairLock(initialState: [CropSession.Cut]())
         var cuts: [CropSession.Cut] { values.withLock { $0 } }
         func add(_ cut: CropSession.Cut) { values.withLock { $0.append(cut) } }
     }

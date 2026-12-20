@@ -2,11 +2,11 @@ import SwiftUI
 
 /// Shows the newest value of a sequence from the database: progress until the first one arrives, and a way to try
 /// again after a problem.
-struct ObservedContent<Values: AsyncSequence & Sendable, Content: View>: View where Values.Element: Sendable {
-    let values: () -> Values
-    @ViewBuilder let content: (Values.Element) -> Content
+struct ObservedContent<Value: Sendable, Content: View>: View {
+    let values: () -> AsyncThrowingStream<Value, any Error>
+    @ViewBuilder let content: (Value) -> Content
 
-    @State private var value: Values.Element?
+    @State private var value: Value?
     @State private var hasFailed = false
     @State private var attempt = 0
 
@@ -37,10 +37,9 @@ struct ObservedContent<Values: AsyncSequence & Sendable, Content: View>: View wh
 }
 
 /// The same for the screen of one thing, which is closed when the thing is deleted.
-struct ObservedDetail<Values: AsyncSequence & Sendable, Detail: Sendable, Content: View>: View
-where Values.Element == Detail? {
+struct ObservedDetail<Detail: Sendable, Content: View>: View {
     let route: Route
-    let values: () -> Values
+    let values: () -> AsyncThrowingStream<Detail?, any Error>
     @ViewBuilder let content: (Detail) -> Content
     @Environment(Navigation.self) private var navigation
 

@@ -155,7 +155,7 @@ extension AppDatabase {
     // MARK: Tags
 
     /// The tags of a group sorted by name, like `groups()`.
-    public func tags(groupId: Int64) -> some AsyncSequence<[TagRecord], any Error> & Sendable {
+    public func tags(groupId: Int64) -> DatabaseValues<[TagRecord]> {
         observe { try Queries.tags($0, groupId: groupId) }
     }
 

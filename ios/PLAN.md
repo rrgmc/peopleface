@@ -15,7 +15,7 @@ next.
 
 | Decision | Choice | Why |
 |---|---|---|
-| Minimum iOS | 18 | Runs on every iPhone that iOS 17 does, and has the Swift version of Vision |
+| Minimum iOS | 17 | The owner's iPad (6th generation) stops at iPadOS 17 |
 | Devices | iPhone only at first | iPads still run it, in an iPhone-size window; an iPad layout can come later |
 | Version | The same `vX.Y.Z` tag as Android | One repository, one version, one changelog |
 | Distribution | From Xcode onto your own iPhone at first | TestFlight and the App Store need the paid Apple developer program |
@@ -112,7 +112,7 @@ group file format change. Until iOS supports the new version, backups from Andro
 |---|---|---|
 | `Repository`, Room flows | GRDB queries, `ValueObservation` | Keep the SQL of `Daos.kt` |
 | `NameOrder`, `normalizeForSearch` | `String` comparison and folding that ignore case and accents | Port the tests too |
-| `FaceDetector` (ML Kit) | Vision face rectangles | Coordinates are 0 to 1 from the **bottom** left. Boxes differ from ML Kit's, so retune `FACE_SCALE` and `DOWN_SHIFT` on real photos |
+| `FaceDetector` (ML Kit) | `VNDetectFaceRectanglesRequest` of Vision, always revision 3 | Coordinates are 0 to 1 from the **bottom** left. Boxes differ from ML Kit's, so retune `FACE_SCALE` and `DOWN_SHIFT` on real photos |
 | `CropMath`, `ViewZoom` | Direct ports | Port `CropMathTest` and `ViewZoomTest` with the same numbers |
 | `ImageUtils` | ImageIO and Core Graphics | Apply the photo's orientation. Avoid `UIGraphicsImageRenderer` defaults: at 3x, a 512 point image has 1536 pixels and Android rejects it |
 | Gallery, files, camera | `PhotosPicker`, `fileImporter`, `UIImagePickerController` | Only the camera needs a permission text. Up to 10 pictures at once |
@@ -253,4 +253,5 @@ The iOS commands and rules are in `CLAUDE.md`.
 | The two apps drift apart in format | Shared `testdata/`, and CI for both apps when it or the schemas change |
 | Vision finds fewer or other faces than ML Kit in large group photos | Compare both on the same photos early in M4 |
 | Vision may not work in the simulator | Check face detection on a real iPhone |
+| Screens may behave differently on iOS 17 than in a simulator with a newer iOS | Try the app on the iPad with iPadOS 17 |
 | Apps signed with a free Apple account stop opening after 7 days | Fine while developing; join the paid program before giving the app to anyone |

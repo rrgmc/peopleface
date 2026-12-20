@@ -1,4 +1,5 @@
 import CoreGraphics
+import Dispatch
 import Vision
 
 /// Finds the faces in a picture.
@@ -13,9 +14,41 @@ public struct VisionFaceDetector: FaceDetector {
 
     public func faces(in picture: SourcePicture) async throws -> [Box] {
         try Task.checkCancellation()
-        let found = try await DetectFaceRectanglesRequest().perform(on: picture.cgImage)
+        let detection = Detection()
+        let image = picture.cgImage
+        let found: Result<[CGRect], any Error> = await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                // Vision blocks its thread until it is done.
+                DispatchQueue.global(qos: .userInitiated).async {
+                    continuation.resume(returning: Result { try detection.perform(on: image) })
+                }
+            }
+        } onCancel: {
+            detection.cancel()
+        }
+        // Vision has an error of its own for a request that was cancelled.
         try Task.checkCancellation()
-        return Self.boxes(found.map(\.boundingBox.cgRect), width: picture.width, height: picture.height)
+        return Self.boxes(try found.get(), width: picture.width, height: picture.height)
+    }
+
+    /// One request. The Swift version of Vision would be simpler, but needs iOS 18.
+    private final class Detection: @unchecked Sendable {
+        // Not marked as safe, but made to be cancelled from another thread. Only `perform` does anything else with it.
+        private let request: VNDetectFaceRectanglesRequest
+
+        init() {
+            request = VNDetectFaceRectanglesRequest()
+            // Fixed, so that every iOS gives the same boxes and a newer SDK does not change them: the size of the
+            // crops is tuned for them. It is the newest revision in iOS 17.
+            request.revision = VNDetectFaceRectanglesRequestRevision3
+        }
+
+        func perform(on image: CGImage) throws -> [CGRect] {
+            try VNImageRequestHandler(cgImage: image).perform([request])
+            return (request.results ?? []).map(\.boundingBox)
+        }
+
+        func cancel() { request.cancel() }
     }
 
     /// Turns rectangles of Vision, which run from 0 to 1 from the **bottom** left, into boxes in a picture.
