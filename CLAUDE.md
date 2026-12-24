@@ -55,6 +55,9 @@ releases, changelog). This file holds only what is specific to this repository.
   same pull request. A new database version also needs `Schema.swift` and `Migrations.swift` in
   `ios/Core/Sources/PeopleFaceCore/Data/`, and a rewritten `testdata/ios/backup.db` (see
   `testdata/README.md`).
+- iOS: before writing or changing Swift code, read the
+  [Swift guide](https://github.com/RangelReale/personal-ai-shared/blob/master/app-guides/swift.md).
+  Add a lesson that other Swift apps can use there, in the same change.
 - iOS project: edit `PeopleFace.xcodeproj` directly or in Xcode; nothing generates it. Keep its format
   readable by the default Xcode of the CI runner (`macos-26`). Never commit a signing team: if Xcode
   writes `DEVELOPMENT_TEAM` into the project, remove it.
