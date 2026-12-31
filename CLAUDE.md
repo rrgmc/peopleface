@@ -17,6 +17,7 @@ releases, changelog). This file holds only what is specific to this repository.
 - `ios/build.sh [X.Y.Z]`: what CI runs for iOS, on a Mac with Xcode: tests Core, then builds the app
   for the simulator without signing. Run it before calling an iOS change done.
 - `swift test --package-path ios/Core`: only the Core tests.
+- `./gradlew bundleRelease -PappVersion=X.Y.Z`: the bundle for Google Play, signed like the APK.
 - To run on an iPhone, write `DEVELOPMENT_TEAM = <your Team ID>` in `ios/Local.xcconfig` (gitignored),
   then run the app from Xcode.
 - An app built by `ios/build.sh` has no App Group, so its share extension only shows an error. To try sharing in the
@@ -40,6 +41,9 @@ releases, changelog). This file holds only what is specific to this repository.
   database version.
 - `docs/`: the website, served by GitHub Pages from `master` as is (no build; every file in it is
   public). Plain HTML in `index.html`; it loads nothing from other sites.
+- `docs/privacy.html`, `docs/privacy-pt-BR.html`: the privacy policy, linked from the app and Google Play. Keep both in
+  step with what the app stores and sends.
+- `play/`: texts, pictures and form answers for Google Play; see `play/README.md`.
 - `docs/screenshots/`: README and website screenshots of made-up demo data.
 
 ## Rules

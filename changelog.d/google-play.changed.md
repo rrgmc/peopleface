@@ -1,0 +1,1 @@
+- The app targets Android 16. It still runs on Android 8.0 or later.

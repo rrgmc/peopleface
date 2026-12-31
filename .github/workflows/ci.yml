@@ -39,6 +39,7 @@ jobs:
       # More paths that never need a build (docs, *.md, .claude/, issue templates and editor
       # settings are built in):
       # ignore: site/ tools/dev/ Taskfile.yml
+      ignore: play/
       # Components (see ci-component-*.yml), one per line: <name>: <paths>
       components: |
         ios: ios

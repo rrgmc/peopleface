@@ -190,4 +190,8 @@
     <string name="about_author">Por %1$s</string>
     <string name="about_license">Código aberto, licença MIT</string>
     <string name="about_source_code">Código-fonte</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="privacy_policy_url">https://rrgmc.github.io/peopleface/privacy-pt-BR.html</string>
+    <string name="licenses">Licenças</string>
+    <string name="licenses_explanation">O PeopleFace inclui estas bibliotecas. Toque em uma para ler a licença.</string>
 </resources>

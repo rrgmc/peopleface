@@ -1,0 +1,31 @@
+You met them last week, and now the name is gone. PeopleFace keeps faces and names together, and quizzes you until they stick.
+
+GROUPS AND FAMILIES
+• Make a group for each place you know people from: a school, a club, the office.
+• Keep families together, with adults and children. Someone on their own works too.
+• Mark families with colored tags, such as a class or who takes the bus.
+
+FACES FROM YOUR PHOTOS
+• Take a picture, choose one, or share up to 10 from your gallery.
+• The app finds the faces. Tap the person you want and adjust the square.
+• One group picture can fill in a whole family.
+• Don't know a name yet? Save a placeholder such as "Dad" and fill it in later.
+
+QUIZ AND SEARCH
+• Practice one group or all of them, with multiple choice or flashcards.
+• Search names, families, groups, tags and notes.
+
+SHARE A GROUP
+• Send a group to someone who has the app, as a file they can add to theirs.
+• Or make a PDF with the faces and names, which opens anywhere.
+• Your notes are left out unless you include them.
+
+PRIVATE
+• No account, no ads and no internet access.
+• Faces are found on the phone. The app does not recognize who someone is.
+• Export everything to one file, and import it on another phone.
+• If Android's backup is on, it can copy the app's data to your Google account. You can turn it off in the phone's settings.
+
+PeopleFace is free and open source: https://github.com/rrgmc/peopleface
+
+The people in the screenshots are made up.

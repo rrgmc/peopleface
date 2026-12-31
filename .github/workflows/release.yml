@@ -2,8 +2,9 @@
 # audits its contract and never replaces it with the template.
 #
 # Pushing a tag vX.Y.Z (or vX.Y.Z-rc.N, published as a prerelease) checks it, runs the full CI on
-# it, builds the signed APK with that version and publishes the GitHub release, with the version's
-# section of CHANGELOG.md as its notes. To redo a failed run, re-run its failed jobs.
+# it, builds the signed APK and the bundle for Google Play with that version and publishes the GitHub
+# release, with the version's section of CHANGELOG.md as its notes. To redo a failed run, re-run its
+# failed jobs.
 # Run manually from the Actions tab, it builds the APK from the chosen branch and publishes it as the
 # "latest" release, replaced on every run.
 name: Release
@@ -73,13 +74,14 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          ./gradlew assembleRelease "-PappVersion=$VERSION" \
+          ./gradlew assembleRelease bundleRelease "-PappVersion=$VERSION" \
             "-Ppeopleface.signing.storeFile=$RUNNER_TEMP/release.jks" \
             "-Ppeopleface.signing.storePassword=$SIGNING_STORE_PASSWORD" \
             "-Ppeopleface.signing.keyAlias=$SIGNING_KEY_ALIAS" \
             "-Ppeopleface.signing.keyPassword=$SIGNING_KEY_PASSWORD"
-      # Fails on an unsigned or debug-signed APK and prints the certificate fingerprint.
-      - name: Verify the APK signature
+      # Fails on an unsigned or debug-signed APK, prints the certificate fingerprint, and checks that the
+      # bundle for Google Play has the same certificate.
+      - name: Verify the signatures
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -92,12 +94,20 @@ jobs:
             echo "::error::The APK is signed with a debug key."
             exit 1
           fi
+          bundle="app/build/outputs/bundle/release/peopleface-$VERSION-release.aab"
+          apk_cert=$(sed -n 's/.*certificate SHA-256 digest: //p' <<< "$certs" | head -n 1)
+          bundle_cert=$(keytool -printcert -jarfile "$bundle" | sed -n 's/.*SHA256: //p' | head -n 1 | tr -d ':' | tr 'A-F' 'a-f')
+          if [ -z "$apk_cert" ] || [ "$apk_cert" != "$bundle_cert" ]; then
+            echo "::error::The bundle's certificate ($bundle_cert) is not the APK's ($apk_cert)."
+            exit 1
+          fi
           mkdir -p dist
           cp "$apk" "dist/peopleface-v$VERSION.apk"
+          cp "$bundle" "dist/peopleface-v$VERSION.aab"
       - uses: actions/upload-artifact@v4
         with:
           name: release-android
-          path: dist/*.apk
+          path: dist/*
           retention-days: 7
       - name: Remove the keystore
         if: always()

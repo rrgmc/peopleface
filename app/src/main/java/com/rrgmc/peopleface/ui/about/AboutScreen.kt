@@ -18,6 +18,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,7 +46,7 @@ private const val SOURCE_URL = "https://github.com/rrgmc/peopleface"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
     val context = LocalContext.current
     val version = remember { appVersion(context) }
 
@@ -87,6 +89,15 @@ fun AboutScreen(onBack: () -> Unit) {
             TextButton(onClick = { openUrl(context, SOURCE_URL) }) {
                 Icon(Icons.Default.Code, null, Modifier.padding(end = 8.dp))
                 Text(stringResource(R.string.about_source_code))
+            }
+            val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
+            TextButton(onClick = { openUrl(context, privacyPolicyUrl) }) {
+                Icon(Icons.Default.PrivacyTip, null, Modifier.padding(end = 8.dp))
+                Text(stringResource(R.string.privacy_policy))
+            }
+            TextButton(onClick = onLicenses) {
+                Icon(Icons.Default.Description, null, Modifier.padding(end = 8.dp))
+                Text(stringResource(R.string.licenses))
             }
         }
     }

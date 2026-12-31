@@ -1,0 +1,31 @@
+Você conheceu a pessoa na semana passada e já esqueceu o nome. O PeopleFace guarda rostos e nomes juntos e faz um quiz até você decorar.
+
+GRUPOS E FAMÍLIAS
+• Crie um grupo para cada lugar de onde você conhece as pessoas: uma escola, um clube, o escritório.
+• Mantenha as famílias juntas, com adultos e crianças. Também funciona para quem está sozinho.
+• Marque as famílias com etiquetas coloridas, como a turma ou quem vai de ônibus.
+
+ROSTOS DAS SUAS FOTOS
+• Tire uma foto, escolha uma ou compartilhe até 10 da sua galeria.
+• O aplicativo encontra os rostos. Toque na pessoa que você quer e ajuste o quadrado.
+• Uma foto em grupo pode preencher uma família inteira.
+• Ainda não sabe o nome? Salve um provisório, como "Pai", e complete depois.
+
+QUIZ E BUSCA
+• Pratique um grupo ou todos, com múltipla escolha ou cartões.
+• Busque por nomes, famílias, grupos, etiquetas e anotações.
+
+COMPARTILHE UM GRUPO
+• Envie um grupo para quem tem o aplicativo, como um arquivo que a pessoa adiciona ao dela.
+• Ou crie um PDF com os rostos e nomes, que abre em qualquer lugar.
+• Suas anotações ficam de fora, a não ser que você as inclua.
+
+PRIVACIDADE
+• Sem conta, sem anúncios e sem acesso à internet.
+• Os rostos são encontrados no próprio celular. O aplicativo não reconhece quem é a pessoa.
+• Exporte tudo para um arquivo e importe em outro celular.
+• Se o backup do Android estiver ligado, ele pode copiar os dados do aplicativo para a sua Conta do Google. Você pode desligá-lo nas configurações do celular.
+
+O PeopleFace é gratuito e de código aberto: https://github.com/rrgmc/peopleface
+
+As pessoas nas imagens são inventadas.

@@ -73,6 +73,7 @@ nav a:first-child { margin-right: auto; font-weight: 700; font-size: 20px; }
 .private .wrap { display: grid; grid-template-columns: 1fr 300px; gap: 64px; align-items: center; padding-block: 80px; }
 .private dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; margin: 36px 0 0; }
 .private dt { font-weight: 700; color: var(--yellow); }
+.private a { color: var(--yellow); }
 .private dd { margin: 6px 0 0; color: #dfe5f0; }
 .private img { justify-self: center; border-color: #101a2d; }
 
@@ -173,14 +174,16 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   <section class="private" id="privacy">
     <div class="wrap">
       <div>
-        <h2>It all stays on your phone</h2>
+        <h2>Kept on your phone</h2>
         <dl>
           <div><dt>No internet access</dt><dd>The app doesn’t use the network, and on Android it doesn’t ask for permission to. Faces are detected on the phone.</dd></div>
           <div><dt>No account</dt><dd>There is nothing to sign up for. Install it and add people.</dd></div>
           <div><dt>Only the faces are saved</dt><dd>The database holds the cropped faces, not the original pictures. The last 10 pictures you used stay on the phone for reuse, and you can clear them.</dd></div>
-          <div><dt>You choose what to share</dt><dd>Send a group to someone as a file for the app, on Android or iPhone, or as a PDF of faces and names. Nothing leaves the phone until you do, and your notes are left out unless you add them.</dd></div>
+          <div><dt>You choose what to share</dt><dd>Send a group to someone as a file for the app, on Android or iPhone, or as a PDF of faces and names. Your notes are left out unless you add them.</dd></div>
           <div><dt>One backup file</dt><dd>Export everything, photos included, to a single file. Import it on this phone or another one, Android or iPhone.</dd></div>
+          <div><dt>The phone’s own backup</dt><dd>If it is on, Android can copy the names and faces to your Google account, and an iPhone to iCloud. You can turn it off in the phone’s settings.</dd></div>
         </dl>
+        <p><a href="privacy.html">Privacy policy</a></p>
       </div>
       <img src="screenshots/settings.png" width="540" height="1200" loading="lazy" alt="Settings, with buttons to export and import the database and to clear recent photos">
     </div>
@@ -220,6 +223,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     <span>PeopleFace by Rangel Reale. MIT license.</span>
     <a href="https://github.com/rrgmc/peopleface">Source code</a>
     <a href="https://github.com/rrgmc/peopleface/blob/master/CHANGELOG.md">Changelog</a>
+    <a href="privacy.html">Privacy policy</a>
     <a href="https://github.com/rrgmc/peopleface/issues">Report a problem</a>
   </div>
 </footer>
