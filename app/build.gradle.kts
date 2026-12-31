@@ -3,16 +3,18 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    // Writes the licenses of all libraries into res/raw, for the Licenses screen.
+    alias(libs.plugins.oss.licenses)
 }
 
 android {
     namespace = "com.rrgmc.peopleface"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.rrgmc.peopleface"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         // The version comes from the release tag: CI passes -PappVersion=X.Y.Z. Never edit it here.
         // versionCode is MAJOR*10000 + MINOR*100 + PATCH, above the 27 of the last release (1.26).
         val appVersion = providers.gradleProperty("appVersion").orNull ?: "0.0.0"

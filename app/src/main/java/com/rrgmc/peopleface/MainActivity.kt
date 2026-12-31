@@ -25,6 +25,7 @@ import androidx.navigation.navArgument
 import com.rrgmc.peopleface.data.AppContainer
 import com.rrgmc.peopleface.data.InvalidGroupFileException
 import com.rrgmc.peopleface.ui.about.AboutScreen
+import com.rrgmc.peopleface.ui.about.LicensesScreen
 import com.rrgmc.peopleface.ui.addpeople.AddPeopleScreen
 import com.rrgmc.peopleface.ui.common.AddGroupDialog
 import com.rrgmc.peopleface.ui.common.ChooseGroupDialog
@@ -162,6 +163,7 @@ object Routes {
     const val SEARCH = "search"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
+    const val LICENSES = "licenses"
     fun group(id: Long) = "group/$id"
     fun family(id: Long) = "family/$id"
     fun person(id: Long) = "person/$id"
@@ -337,7 +339,10 @@ private fun AppNavigation(
             SettingsScreen(onBack = back, onAbout = { nav.navigate(Routes.ABOUT) })
         }
         composable(Routes.ABOUT) {
-            AboutScreen(onBack = back)
+            AboutScreen(onBack = back, onLicenses = { nav.navigate(Routes.LICENSES) })
+        }
+        composable(Routes.LICENSES) {
+            LicensesScreen(onBack = back)
         }
     }
 }

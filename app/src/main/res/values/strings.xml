@@ -187,4 +187,8 @@
     <string name="about_author">By %1$s</string>
     <string name="about_license">Open source, MIT license</string>
     <string name="about_source_code">Source code</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_url">https://rrgmc.github.io/peopleface/privacy.html</string>
+    <string name="licenses">Licenses</string>
+    <string name="licenses_explanation">PeopleFace includes these libraries. Tap one to read its license.</string>
 </resources>
