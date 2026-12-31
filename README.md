@@ -30,10 +30,16 @@ Both apps do the same things. The iPhone app needs iOS 17 or later and has no do
 - **Backup**: everything, including photos, lives in one SQLite file (`peopleface.db`).
   Settings → Export / Import database. The same file moves everything to another phone, Android or iPhone.
   Importing replaces what is on that phone.
-- **About**: Settings → About shows the app version, author and a link to the source code.
+- **About**: Settings → About shows the app version, author, source code, privacy policy and the licenses of the
+  libraries in the app.
 
 Only the cropped faces are stored (512 px JPEG + 192 px thumbnail); original pictures are not kept, except the
-last 10 you used, which stay on the phone until you clear them. Nothing leaves the phone by itself.
+last 10 you used, which stay on the phone until you clear them.
+
+The app has no internet access and sends nothing by itself. The phone's own backup can still copy the names and faces:
+Android's backup to your Google account, or iCloud on an iPhone, if it is on. You can turn it off in the phone's settings.
+Android's backup takes at most 25 MB per app, so use Export database for a copy you can count on. See the
+[privacy policy](https://rrgmc.github.io/peopleface/privacy.html).
 
 ## Screenshots
 
@@ -49,7 +55,7 @@ The screenshots show the Android app. The people in them are made-up demo data w
 
 ## Install on an iPhone
 
-The iPhone app is not on TestFlight or the App Store, and the releases contain only the Android APK. To use it, build it
+The iPhone app is not on TestFlight or the App Store, and the releases contain only the Android app. To use it, build it
 on a Mac with Xcode and sign it with your own Apple account. It has not been tested on a real iPhone yet.
 
 1. Get the source code: `git clone https://github.com/rrgmc/peopleface.git`
@@ -71,11 +77,12 @@ An app signed with a free Apple account stops opening after 7 days. Run it from 
 
 ## Build for Android
 
-Requirements: JDK 17 and the Android SDK (platform 35).
+Requirements: JDK 17 and the Android SDK (platform 36).
 
 ```
 ./gradlew assembleDebug        # app/build/outputs/apk/debug/peopleface-<version>-debug.apk
 ./gradlew assembleRelease      # app/build/outputs/apk/release/peopleface-<version>-release.apk
+./gradlew bundleRelease        # app/build/outputs/bundle/release/peopleface-<version>-release.aab
 ./gradlew testDebugUnitTest
 ```
 
@@ -84,12 +91,12 @@ version 1.27.0; without `-PappVersion` the version is 0.0.0.
 
 CI tests every pull request and every push to master. The `Release` workflow runs when a tag
 `vX.Y.Z` (for example `v1.27.0`) is pushed: it runs the full CI on the tag, builds the signed APK
-with that version and publishes the release, with the version's section of `CHANGELOG.md` as its
+and the bundle for Google Play (`.aab`) with that version and publishes the release, with the version's section of `CHANGELOG.md` as its
 notes. A tag `vX.Y.Z-rc.N` is published as a prerelease.
 It can also be run manually from the Actions tab. A manual run publishes the release APK as the
 `latest` prerelease, which is replaced on every run.
 Either way the APK can be downloaded from the repository's Releases page, including from a phone.
-Releases do not contain the iPhone app.
+Phones install the APK; the bundle is only for Google Play. Releases do not contain the iPhone app.
 
 ## Structure
 

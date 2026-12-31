@@ -1,0 +1,2 @@
+- About shows the privacy policy and the licenses of the libraries in the app.
+- Releases also contain a bundle (`.aab`) for Google Play. Phones install the APK, as before.
